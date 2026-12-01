@@ -3,6 +3,7 @@
 #include "../../include/wal/wal.h"
 #include <algorithm>
 #include <cstdint>
+#include <cstring>
 #include <filesystem>
 #include <fstream>
 #include <iostream>

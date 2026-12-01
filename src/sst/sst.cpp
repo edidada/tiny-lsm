@@ -230,7 +230,9 @@ void SSTBuilder::add(const std::string &key, const std::string &value,
 size_t SSTBuilder::estimated_size() const { return data.size(); }
 
 void SSTBuilder::finish_block() {
-  auto encoded_block = block.encode();
+  // 落盘后必须重置 block, 否则同一批数据会被重复编码进文件
+  auto old_block = std::move(this->block);
+  auto encoded_block = old_block.encode();
 
   meta_entries.emplace_back(data.size(), first_key, last_key);
 

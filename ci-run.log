@@ -1,0 +1,700 @@
+build & test	Set up job	﻿2026-12-01T15:46:53.7012942Z Current runner version: '2.338.2'
+build & test	Set up job	2026-12-01T15:46:53.7050030Z ##[group]Runner Image Provisioner
+build & test	Set up job	2026-12-01T15:46:53.7051371Z Hosted Compute Agent
+build & test	Set up job	2026-12-01T15:46:53.7052691Z Version: 20261111.635
+build & test	Set up job	2026-12-01T15:46:53.7054076Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+build & test	Set up job	2026-12-01T15:46:53.7055357Z Build Date: 2026-11-11T01:49:01Z
+build & test	Set up job	2026-12-01T15:46:53.7056643Z Worker ID: {023d757f-3203-48fb-a7e9-ce110cd18b02}
+build & test	Set up job	2026-12-01T15:46:53.7057912Z Region: eastus
+build & test	Set up job	2026-12-01T15:46:53.7058943Z Cloud: Azure
+build & test	Set up job	2026-12-01T15:46:53.7060089Z ##[endgroup]
+build & test	Set up job	2026-12-01T15:46:53.7062637Z ##[group]Operating System
+build & test	Set up job	2026-12-01T15:46:53.7063883Z Ubuntu
+build & test	Set up job	2026-12-01T15:46:53.7064830Z 22.04.5
+build & test	Set up job	2026-12-01T15:46:53.7065722Z LTS
+build & test	Set up job	2026-12-01T15:46:53.7066647Z ##[endgroup]
+build & test	Set up job	2026-12-01T15:46:53.7067624Z ##[group]Runner Image
+build & test	Set up job	2026-12-01T15:46:53.7068859Z Image: ubuntu-22.04
+build & test	Set up job	2026-12-01T15:46:53.7069875Z Version: 20261122.372.1
+build & test	Set up job	2026-12-01T15:46:53.7071749Z Included Software: https://github.com/actions/runner-images/blob/ubuntu22/20261122.372/images/ubuntu/Ubuntu2204-Readme.md
+build & test	Set up job	2026-12-01T15:46:53.7075193Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu22%2F20261122.372
+build & test	Set up job	2026-12-01T15:46:53.7077679Z ##[endgroup]
+build & test	Set up job	2026-12-01T15:46:53.7079604Z ##[group]GITHUB_TOKEN Permissions
+build & test	Set up job	2026-12-01T15:46:53.7082955Z Contents: read
+build & test	Set up job	2026-12-01T15:46:53.7083966Z Metadata: read
+build & test	Set up job	2026-12-01T15:46:53.7085009Z ##[endgroup]
+build & test	Set up job	2026-12-01T15:46:53.7088199Z Secret source: Actions
+build & test	Set up job	2026-12-01T15:46:53.7089873Z Cache mode: write
+build & test	Set up job	2026-12-01T15:46:53.7091355Z Prepare workflow directory
+build & test	Set up job	2026-12-01T15:46:53.7617816Z Prepare all required actions
+build & test	Set up job	2026-12-01T15:46:53.7725791Z Getting action download info
+build & test	Set up job	2026-12-01T15:46:54.0698364Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+build & test	Set up job	2026-12-01T15:46:54.1993514Z Download action repository 'xmake-io/github-action-setup-xmake@v1' (SHA:3a1a5dddfc7fa625d9a698738334bf55655a861a)
+build & test	Set up job	2026-12-01T15:46:54.4577591Z Complete job name: build & test
+build & test	Run actions/checkout@v4	﻿2026-12-01T15:46:54.5477956Z ##[group]Run actions/checkout@v4
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.5478900Z with:
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.5479361Z   repository: edidada/tiny-lsm
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.5483270Z   token: ***
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.5483718Z   ssh-strict: true
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.5484164Z   ssh-user: git
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.5484629Z   persist-credentials: true
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.5485118Z   clean: true
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.5485574Z   sparse-checkout-cone-mode: true
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.5486113Z   fetch-depth: 1
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.5486549Z   fetch-tags: false
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.5486998Z   show-progress: true
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.5487451Z   lfs: false
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.5487872Z   submodules: false
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.5488315Z   set-safe-directory: true
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.5488822Z   allow-unsafe-pr-checkout: false
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.5489584Z ##[endgroup]
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.8166637Z Syncing repository: edidada/tiny-lsm
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.8169341Z ##[group]Getting Git version info
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.8170502Z Working directory is '/home/runner/work/tiny-lsm/tiny-lsm'
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.8172296Z [command]/usr/bin/git version
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.8274362Z git version 2.56.1
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.8296150Z ##[endgroup]
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.8311133Z Temporarily overriding HOME='/home/runner/work/_temp/d65dfd16-0d15-4247-9f0b-f876667780a6' before making global git config changes
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.8313899Z Adding repository directory to the temporary git global config as a safe directory
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.8318554Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/tiny-lsm/tiny-lsm
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.8382877Z Deleting the contents of '/home/runner/work/tiny-lsm/tiny-lsm'
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.8387910Z ##[group]Initializing the repository
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.8392717Z [command]/usr/bin/git init /home/runner/work/tiny-lsm/tiny-lsm
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.8516817Z hint: Using 'master' as the name for the initial branch. This default branch name
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.8518642Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.8520037Z hint: to use in all of your new repositories, which will suppress this warning,
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.8520839Z hint: call:
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.8521240Z hint:
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.8522222Z hint: 	git config --global init.defaultBranch <name>
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.8523638Z hint:
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.8524538Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.8526273Z hint: 'development'. The just-created branch can be renamed via this command:
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.8527721Z hint:
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.8528503Z hint: 	git branch -m <name>
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.8529366Z hint:
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.8530529Z hint: Disable this message with "git config set advice.defaultBranchName false"
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.8532575Z Initialized empty Git repository in /home/runner/work/tiny-lsm/tiny-lsm/.git/
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.8539902Z [command]/usr/bin/git remote add origin https://github.com/edidada/tiny-lsm
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.8592547Z ##[endgroup]
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.8593932Z ##[group]Disabling automatic garbage collection
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.8596658Z [command]/usr/bin/git config --local gc.auto 0
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.8641738Z ##[endgroup]
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.8643313Z ##[group]Setting up auth
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.8648855Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.8688441Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.9168591Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.9218349Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.9493579Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.9536077Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.9803681Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.9854167Z ##[endgroup]
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.9855307Z ##[group]Fetching the repository
+build & test	Run actions/checkout@v4	2026-12-01T15:46:54.9864039Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +b32053fa6b3485cd76ac49fa1b37d9177d43c0d7:refs/remotes/origin/edidada/lab
+build & test	Run actions/checkout@v4	2026-12-01T15:46:55.4488916Z From https://github.com/edidada/tiny-lsm
+build & test	Run actions/checkout@v4	2026-12-01T15:46:55.4490483Z  * [new ref]         b32053fa6b3485cd76ac49fa1b37d9177d43c0d7 -> origin/edidada/lab
+build & test	Run actions/checkout@v4	2026-12-01T15:46:55.4501199Z ##[endgroup]
+build & test	Run actions/checkout@v4	2026-12-01T15:46:55.4502699Z ##[group]Determining the checkout info
+build & test	Run actions/checkout@v4	2026-12-01T15:46:55.4504415Z ##[endgroup]
+build & test	Run actions/checkout@v4	2026-12-01T15:46:55.4509984Z [command]/usr/bin/git sparse-checkout disable
+build & test	Run actions/checkout@v4	2026-12-01T15:46:55.4565808Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+build & test	Run actions/checkout@v4	2026-12-01T15:46:55.4603390Z ##[group]Checking out the ref
+build & test	Run actions/checkout@v4	2026-12-01T15:46:55.4607845Z [command]/usr/bin/git checkout --progress --force -B edidada/lab refs/remotes/origin/edidada/lab
+build & test	Run actions/checkout@v4	2026-12-01T15:46:55.4898668Z Switched to a new branch 'edidada/lab'
+build & test	Run actions/checkout@v4	2026-12-01T15:46:55.4900861Z branch 'edidada/lab' set up to track 'origin/edidada/lab'.
+build & test	Run actions/checkout@v4	2026-12-01T15:46:55.4912908Z ##[endgroup]
+build & test	Run actions/checkout@v4	2026-12-01T15:46:55.4959217Z [command]/usr/bin/git log -1 --format=%H
+build & test	Run actions/checkout@v4	2026-12-01T15:46:55.4991170Z b32053fa6b3485cd76ac49fa1b37d9177d43c0d7
+build & test	Install system packages	﻿2026-12-01T15:46:55.5278541Z ##[group]Run sudo apt-get update
+build & test	Install system packages	2026-12-01T15:46:55.5279943Z ^[[36;1msudo apt-get update^[[0m
+build & test	Install system packages	2026-12-01T15:46:55.5281931Z ^[[36;1msudo apt-get install -y build-essential cmake ninja-build curl git unzip p7zip-full \^[[0m
+build & test	Install system packages	2026-12-01T15:46:55.5284673Z ^[[36;1m  python3-dev python3-pip python3-venv libssl-dev^[[0m
+build & test	Install system packages	2026-12-01T15:46:55.5521006Z shell: /usr/bin/bash -e {0}
+build & test	Install system packages	2026-12-01T15:46:55.5522728Z ##[endgroup]
+build & test	Install system packages	2026-12-01T15:46:55.6666212Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+build & test	Install system packages	2026-12-01T15:46:55.6928466Z Get:6 https://packages.microsoft.com/ubuntu/22.04/prod jammy InRelease [3632 B]
+build & test	Install system packages	2026-12-01T15:46:55.7047960Z Hit:2 http://azure.archive.ubuntu.com/ubuntu jammy InRelease
+build & test	Install system packages	2026-12-01T15:46:55.7071245Z Get:3 http://azure.archive.ubuntu.com/ubuntu jammy-updates InRelease [128 kB]
+build & test	Install system packages	2026-12-01T15:46:55.7133296Z Get:4 http://azure.archive.ubuntu.com/ubuntu jammy-backports InRelease [127 kB]
+build & test	Install system packages	2026-12-01T15:46:55.7169163Z Get:5 http://azure.archive.ubuntu.com/ubuntu jammy-security InRelease [129 kB]
+build & test	Install system packages	2026-12-01T15:46:55.7821537Z Get:7 https://packages.microsoft.com/ubuntu/22.04/prod jammy/main armhf Packages [23.6 kB]
+build & test	Install system packages	2026-12-01T15:46:55.7984457Z Get:8 https://packages.microsoft.com/ubuntu/22.04/prod jammy/main amd64 Packages [1178 kB]
+build & test	Install system packages	2026-12-01T15:46:55.8116727Z Get:9 https://packages.microsoft.com/ubuntu/22.04/prod jammy/main arm64 Packages [889 kB]
+build & test	Install system packages	2026-12-01T15:46:55.8193479Z Get:10 https://packages.microsoft.com/ubuntu/22.04/prod jammy/main all Packages [1319 B]
+build & test	Install system packages	2026-12-01T15:46:55.9856869Z Get:11 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 Packages [4042 kB]
+build & test	Install system packages	2026-12-01T15:46:56.0052702Z Get:12 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main Translation-en [592 kB]
+build & test	Install system packages	2026-12-01T15:46:56.0090835Z Get:13 http://azure.archive.ubuntu.com/ubuntu jammy-updates/restricted amd64 Packages [6945 kB]
+build & test	Install system packages	2026-12-01T15:46:56.0445927Z Get:14 http://azure.archive.ubuntu.com/ubuntu jammy-updates/restricted Translation-en [1329 kB]
+build & test	Install system packages	2026-12-01T15:46:56.0509220Z Get:15 http://azure.archive.ubuntu.com/ubuntu jammy-updates/universe amd64 Packages [1304 kB]
+build & test	Install system packages	2026-12-01T15:46:56.0582280Z Get:16 http://azure.archive.ubuntu.com/ubuntu jammy-updates/universe Translation-en [328 kB]
+build & test	Install system packages	2026-12-01T15:46:56.1793850Z Get:17 http://azure.archive.ubuntu.com/ubuntu jammy-security/main amd64 Packages [3772 kB]
+build & test	Install system packages	2026-12-01T15:46:56.1992802Z Get:18 http://azure.archive.ubuntu.com/ubuntu jammy-security/main Translation-en [524 kB]
+build & test	Install system packages	2026-12-01T15:46:56.2026077Z Get:19 http://azure.archive.ubuntu.com/ubuntu jammy-security/restricted amd64 Packages [6696 kB]
+build & test	Install system packages	2026-12-01T15:46:56.2364415Z Get:20 http://azure.archive.ubuntu.com/ubuntu jammy-security/restricted Translation-en [1283 kB]
+build & test	Install system packages	2026-12-01T15:46:56.2881836Z Get:21 http://azure.archive.ubuntu.com/ubuntu jammy-security/universe amd64 Packages [1072 kB]
+build & test	Install system packages	2026-12-01T15:46:56.2947057Z Get:22 http://azure.archive.ubuntu.com/ubuntu jammy-security/universe Translation-en [241 kB]
+build & test	Install system packages	2026-12-01T15:47:03.3618983Z Fetched 30.6 MB in 3s (9187 kB/s)
+build & test	Install system packages	2026-12-01T15:47:05.2731703Z Reading package lists...
+build & test	Install system packages	2026-12-01T15:47:05.3482002Z Reading package lists...
+build & test	Install system packages	2026-12-01T15:47:05.7238324Z Building dependency tree...
+build & test	Install system packages	2026-12-01T15:47:05.7250375Z Reading state information...
+build & test	Install system packages	2026-12-01T15:47:05.9222237Z build-essential is already the newest version (12.9ubuntu3).
+build & test	Install system packages	2026-12-01T15:47:05.9223399Z build-essential set to manually installed.
+build & test	Install system packages	2026-12-01T15:47:05.9224154Z p7zip-full is already the newest version (16.02+dfsg-8).
+build & test	Install system packages	2026-12-01T15:47:05.9225335Z curl is already the newest version (7.81.0-1ubuntu1.30).
+build & test	Install system packages	2026-12-01T15:47:05.9226074Z libssl-dev is already the newest version (3.0.2-0ubuntu1.30).
+build & test	Install system packages	2026-12-01T15:47:05.9226685Z python3-dev is already the newest version (3.10.6-1~22.04.1).
+build & test	Install system packages	2026-12-01T15:47:05.9227511Z unzip is already the newest version (6.0-26ubuntu3.2).
+build & test	Install system packages	2026-12-01T15:47:05.9228442Z python3-pip is already the newest version (22.0.2+dfsg-1ubuntu0.7).
+build & test	Install system packages	2026-12-01T15:47:05.9229446Z python3-venv is already the newest version (3.10.6-1~22.04.1).
+build & test	Install system packages	2026-12-01T15:47:05.9230392Z git is already the newest version (1:2.56.1-0ppa1~ubuntu22.04.1).
+build & test	Install system packages	2026-12-01T15:47:05.9231852Z The following additional packages will be installed:
+build & test	Install system packages	2026-12-01T15:47:05.9235774Z   cmake-data dh-elpa-helper libjsoncpp25 librhash0
+build & test	Install system packages	2026-12-01T15:47:05.9244638Z Suggested packages:
+build & test	Install system packages	2026-12-01T15:47:05.9244986Z   cmake-doc cmake-format
+build & test	Install system packages	2026-12-01T15:47:05.9496744Z The following NEW packages will be installed:
+build & test	Install system packages	2026-12-01T15:47:05.9509461Z   cmake cmake-data dh-elpa-helper libjsoncpp25 librhash0 ninja-build
+build & test	Install system packages	2026-12-01T15:47:05.9732044Z 0 upgraded, 6 newly installed, 0 to remove and 60 not upgraded.
+build & test	Install system packages	2026-12-01T15:47:05.9732870Z Need to get 7246 kB of archives.
+build & test	Install system packages	2026-12-01T15:47:05.9733497Z After this operation, 32.2 MB of additional disk space will be used.
+build & test	Install system packages	2026-12-01T15:47:05.9734220Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+build & test	Install system packages	2026-12-01T15:47:06.0101565Z Get:2 http://azure.archive.ubuntu.com/ubuntu jammy/main amd64 libjsoncpp25 amd64 1.9.5-3 [80.0 kB]
+build & test	Install system packages	2026-12-01T15:47:06.0186929Z Get:3 http://azure.archive.ubuntu.com/ubuntu jammy/main amd64 librhash0 amd64 1.4.2-1ubuntu1 [125 kB]
+build & test	Install system packages	2026-12-01T15:47:06.0345860Z Get:4 http://azure.archive.ubuntu.com/ubuntu jammy/main amd64 dh-elpa-helper all 2.0.9ubuntu1 [7610 B]
+build & test	Install system packages	2026-12-01T15:47:06.0372933Z Get:5 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 cmake-data all 3.22.1-1ubuntu1.22.04.2 [1913 kB]
+build & test	Install system packages	2026-12-01T15:47:06.2246251Z Get:6 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 cmake amd64 3.22.1-1ubuntu1.22.04.2 [5010 kB]
+build & test	Install system packages	2026-12-01T15:47:06.7237171Z Get:7 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 ninja-build amd64 1.10.1-1 [111 kB]
+build & test	Install system packages	2026-12-01T15:47:07.0678514Z Fetched 7246 kB in 1s (9349 kB/s)
+build & test	Install system packages	2026-12-01T15:47:07.0957155Z Selecting previously unselected package libjsoncpp25:amd64.
+build & test	Install system packages	2026-12-01T15:47:07.1368389Z (Reading database ... 
+build & test	Install system packages	2026-12-01T15:47:07.1368766Z (Reading database ... 5%
+build & test	Install system packages	2026-12-01T15:47:07.1369022Z (Reading database ... 10%
+build & test	Install system packages	2026-12-01T15:47:07.1369264Z (Reading database ... 15%
+build & test	Install system packages	2026-12-01T15:47:07.1369531Z (Reading database ... 20%
+build & test	Install system packages	2026-12-01T15:47:07.1369809Z (Reading database ... 25%
+build & test	Install system packages	2026-12-01T15:47:07.1370050Z (Reading database ... 30%
+build & test	Install system packages	2026-12-01T15:47:07.1371032Z (Reading database ... 35%
+build & test	Install system packages	2026-12-01T15:47:07.1371425Z (Reading database ... 40%
+build & test	Install system packages	2026-12-01T15:47:07.1371676Z (Reading database ... 45%
+build & test	Install system packages	2026-12-01T15:47:07.1371914Z (Reading database ... 50%
+build & test	Install system packages	2026-12-01T15:47:07.2732714Z (Reading database ... 55%
+build & test	Install system packages	2026-12-01T15:47:07.4847662Z (Reading database ... 60%
+build & test	Install system packages	2026-12-01T15:47:07.6965484Z (Reading database ... 65%
+build & test	Install system packages	2026-12-01T15:47:07.8311078Z (Reading database ... 70%
+build & test	Install system packages	2026-12-01T15:47:07.9428481Z (Reading database ... 75%
+build & test	Install system packages	2026-12-01T15:47:08.0888615Z (Reading database ... 80%
+build & test	Install system packages	2026-12-01T15:47:08.2258062Z (Reading database ... 85%
+build & test	Install system packages	2026-12-01T15:47:08.3950357Z (Reading database ... 90%
+build & test	Install system packages	2026-12-01T15:47:08.5918518Z (Reading database ... 95%
+build & test	Install system packages	2026-12-01T15:47:08.5919087Z (Reading database ... 100%
+build & test	Install system packages	2026-12-01T15:47:08.5919738Z (Reading database ... 263455 files and directories currently installed.)
+build & test	Install system packages	2026-12-01T15:47:08.5977930Z Preparing to unpack .../0-libjsoncpp25_1.9.5-3_amd64.deb ...
+build & test	Install system packages	2026-12-01T15:47:08.6025867Z Unpacking libjsoncpp25:amd64 (1.9.5-3) ...
+build & test	Install system packages	2026-12-01T15:47:08.6308645Z Selecting previously unselected package librhash0:amd64.
+build & test	Install system packages	2026-12-01T15:47:08.6512833Z Preparing to unpack .../1-librhash0_1.4.2-1ubuntu1_amd64.deb ...
+build & test	Install system packages	2026-12-01T15:47:08.6522714Z Unpacking librhash0:amd64 (1.4.2-1ubuntu1) ...
+build & test	Install system packages	2026-12-01T15:47:08.6768298Z Selecting previously unselected package dh-elpa-helper.
+build & test	Install system packages	2026-12-01T15:47:08.6974324Z Preparing to unpack .../2-dh-elpa-helper_2.0.9ubuntu1_all.deb ...
+build & test	Install system packages	2026-12-01T15:47:08.6984170Z Unpacking dh-elpa-helper (2.0.9ubuntu1) ...
+build & test	Install system packages	2026-12-01T15:47:08.7259420Z Selecting previously unselected package cmake-data.
+build & test	Install system packages	2026-12-01T15:47:08.7465309Z Preparing to unpack .../3-cmake-data_3.22.1-1ubuntu1.22.04.2_all.deb ...
+build & test	Install system packages	2026-12-01T15:47:08.7558080Z Unpacking cmake-data (3.22.1-1ubuntu1.22.04.2) ...
+build & test	Install system packages	2026-12-01T15:47:09.3151006Z Selecting previously unselected package cmake.
+build & test	Install system packages	2026-12-01T15:47:09.3371553Z Preparing to unpack .../4-cmake_3.22.1-1ubuntu1.22.04.2_amd64.deb ...
+build & test	Install system packages	2026-12-01T15:47:09.3382663Z Unpacking cmake (3.22.1-1ubuntu1.22.04.2) ...
+build & test	Install system packages	2026-12-01T15:47:09.4511610Z Selecting previously unselected package ninja-build.
+build & test	Install system packages	2026-12-01T15:47:09.4722648Z Preparing to unpack .../5-ninja-build_1.10.1-1_amd64.deb ...
+build & test	Install system packages	2026-12-01T15:47:09.4732919Z Unpacking ninja-build (1.10.1-1) ...
+build & test	Install system packages	2026-12-01T15:47:09.5360368Z Setting up ninja-build (1.10.1-1) ...
+build & test	Install system packages	2026-12-01T15:47:09.5387225Z Setting up dh-elpa-helper (2.0.9ubuntu1) ...
+build & test	Install system packages	2026-12-01T15:47:09.5410675Z Setting up libjsoncpp25:amd64 (1.9.5-3) ...
+build & test	Install system packages	2026-12-01T15:47:09.5434273Z Setting up librhash0:amd64 (1.4.2-1ubuntu1) ...
+build & test	Install system packages	2026-12-01T15:47:09.5459487Z Setting up cmake-data (3.22.1-1ubuntu1.22.04.2) ...
+build & test	Install system packages	2026-12-01T15:47:09.5982274Z Setting up cmake (3.22.1-1ubuntu1.22.04.2) ...
+build & test	Install system packages	2026-12-01T15:47:09.6010289Z Processing triggers for man-db (2.10.2-1) ...
+build & test	Install system packages	2026-12-01T15:47:09.6033588Z Not building database; man-db/auto-update is not 'true'.
+build & test	Install system packages	2026-12-01T15:47:09.6047010Z Processing triggers for libc-bin (2.35-0ubuntu3.18) ...
+build & test	Install system packages	2026-12-01T15:47:10.2978776Z 
+build & test	Install system packages	2026-12-01T15:47:10.2979447Z Running kernel seems to be up-to-date.
+build & test	Install system packages	2026-12-01T15:47:10.3088937Z 
+build & test	Install system packages	2026-12-01T15:47:10.3089350Z No services need to be restarted.
+build & test	Install system packages	2026-12-01T15:47:10.3089713Z 
+build & test	Install system packages	2026-12-01T15:47:10.3090350Z No containers need to be restarted.
+build & test	Install system packages	2026-12-01T15:47:10.3110802Z 
+build & test	Install system packages	2026-12-01T15:47:10.3111316Z No user sessions are running outdated binaries.
+build & test	Install system packages	2026-12-01T15:47:10.3111941Z 
+build & test	Install system packages	2026-12-01T15:47:10.3113159Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+build & test	Setup xmake	﻿2026-12-01T15:47:12.4506744Z ##[group]Run xmake-io/github-action-setup-xmake@v1
+build & test	Setup xmake	2026-12-01T15:47:12.4507108Z with:
+build & test	Setup xmake	2026-12-01T15:47:12.4507311Z   xmake-version: latest
+build & test	Setup xmake	2026-12-01T15:47:12.4507557Z   actions-cache-folder: .xmake-cache
+build & test	Setup xmake	2026-12-01T15:47:12.4507838Z   package-cache: false
+build & test	Setup xmake	2026-12-01T15:47:12.4508072Z   build-cache: false
+build & test	Setup xmake	2026-12-01T15:47:12.4508282Z ##[endgroup]
+build & test	Setup xmake	2026-12-01T15:47:12.7907330Z Selected xmake v3.1.2 (commit: 5d21e9da)
+build & test	Setup xmake	2026-12-01T15:47:12.9205967Z Cache hit for: xmake-cache--v3.1.2-5d21e9dafd5f46d5cfb32c2383a4dc096a1ea317-linux-x64-Linux
+build & test	Setup xmake	2026-12-01T15:47:13.0303455Z Received 1716470 of 1716470 (100.0%), 25.6 MBs/sec
+build & test	Setup xmake	2026-12-01T15:47:13.0304214Z Cache Size: ~2 MB (1716470 B)
+build & test	Setup xmake	2026-12-01T15:47:13.0332816Z [command]/usr/bin/tar -xf /home/runner/work/_temp/068af73b-bd51-4d9a-bca4-f43f6156e422/cache.tzst -P -C /home/runner/work/tiny-lsm/tiny-lsm --use-compress-program unzstd
+build & test	Setup xmake	2026-12-01T15:47:13.1398166Z Cache restored successfully
+build & test	Setup xmake	2026-12-01T15:47:13.1405847Z cache path: /home/runner/work/tiny-lsm/tiny-lsm/.xmake-cache, key: xmake-cache--v3.1.2-5d21e9dafd5f46d5cfb32c2383a4dc096a1ea317-linux-x64-Linux
+build & test	Setup xmake	2026-12-01T15:47:13.1424086Z [command]/home/runner/work/tiny-lsm/tiny-lsm/.xmake-cache/bin/xmake --root --version
+build & test	Setup xmake	2026-12-01T15:47:13.2101967Z ^[[0m^[[1mxmake v3.1.2+HEAD.5d21e9daf, A cross-platform build utility based on Lua^[[0m^[[0m
+build & test	Setup xmake	2026-12-01T15:47:13.2106095Z ^[[0mCopyright (C) 2015-present Ruki Wang, ^[[4mhttps://xmake.io^[[0m^[[0m
+build & test	Setup xmake	2026-12-01T15:47:13.2113048Z ^[[0m^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m_
+build & test	Setup xmake	2026-12-01T15:47:13.2116224Z ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m_^[[1;38;5;41m_^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m_^[[1;38;5;41m_^[[1;38;5;41m_^[[1;38;5;41m ^[[1;38;5;42m_^[[1;38;5;42m_^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m_^[[1;38;5;42m_^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m_^[[1;38;5;42m_^[[1;38;5;42m ^[[1;38;5;42m_^[[1;38;5;42m|^[[1;38;5;42m ^[[1;38;5;42m|^[[1;38;5;42m ^[[1;38;5;42m_^[[1;38;5;42m_^[[1;38;5;42m_^[[1;38;5;42m_^[[1;38;5;42m_^[[1;38;5;42m_
+build & test	Setup xmake	2026-12-01T15:47:13.2118884Z ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m\^[[1;38;5;41m ^[[1;38;5;41m\^[[1;38;5;41m/^[[1;38;5;41m ^[[1;38;5;41m/^[[1;38;5;41m ^[[1;38;5;41m|^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m\^[[1;38;5;42m/^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m|^[[1;38;5;42m/^[[1;38;5;42m ^[[1;38;5;42m_^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m|^[[1;38;5;42m ^[[1;38;5;42m|^[[1;38;5;42m/^[[1;38;5;42m ^[[1;38;5;42m/^[[1;38;5;42m ^[[1;38;5;42m_^[[1;38;5;42m_^[[1;38;5;42m ^[[1;38;5;42m\
+build & test	Setup xmake	2026-12-01T15:47:13.2121403Z ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m>^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m<^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m|^[[1;38;5;42m ^[[1;38;5;42m\^[[1;38;5;42m_^[[1;38;5;42m_^[[1;38;5;42m/^[[1;38;5;42m ^[[1;38;5;42m|^[[1;38;5;42m ^[[1;38;5;42m/^[[1;38;5;42m_^[[1;38;5;42m|^[[1;38;5;42m ^[[1;38;5;42m|^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m<^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m_^[[1;38;5;42m_^[[1;38;5;42m_^[[1;38;5;42m/
+build & test	Setup xmake	2026-12-01T15:47:13.2124573Z ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m/^[[1;38;5;41m_^[[1;38;5;41m/^[[1;38;5;41m\^[[1;38;5;41m_^[[1;38;5;41m\^[[1;38;5;41m_^[[1;38;5;41m|^[[1;38;5;42m_^[[1;38;5;42m|^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m|^[[1;38;5;42m_^[[1;38;5;42m|^[[1;38;5;42m\^[[1;38;5;42m_^[[1;38;5;42m_^[[1;38;5;42m ^[[1;38;5;42m\^[[1;38;5;42m|^[[1;38;5;42m_^[[1;38;5;42m|^[[1;38;5;42m\^[[1;38;5;42m_^[[1;38;5;42m\^[[1;38;5;42m_^[[1;38;5;42m_^[[1;38;5;42m_^[[1;38;5;42m_^[[1;38;5;42m|
+build & test	Setup xmake	2026-12-01T15:47:13.2127395Z ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42mb^[[1;38;5;42my^[[1;38;5;42m ^[[1;38;5;42mr^[[1;38;5;42mu^[[1;38;5;42mk^[[1;38;5;42mi^[[1;38;5;42m,^[[1;38;5;42m ^[[1;38;5;42mx^[[1;38;5;42mm^[[1;38;5;42ma^[[1;38;5;42mk^[[1;38;5;42me^[[1;38;5;42m.^[[1;38;5;42mi^[[1;38;5;42mo^[[0m
+build & test	Setup xmake	2026-12-01T15:47:13.2129257Z ^[[0m    👉  ^[[1mManual^[[0m: ^[[4mhttps://xmake.io/guide/quick-start^[[0m
+build & test	Setup xmake	2026-12-01T15:47:13.2129745Z     🙏  ^[[1mDonate^[[0m: ^[[4mhttps://xmake.io/about/sponsor^[[0m
+build & test	Setup xmake	2026-12-01T15:47:13.2130086Z ^[[0m
+build & test	Show tool versions	﻿2026-12-01T15:47:13.2280136Z ##[group]Run xmake --version
+build & test	Show tool versions	2026-12-01T15:47:13.2280479Z ^[[36;1mxmake --version^[[0m
+build & test	Show tool versions	2026-12-01T15:47:13.2280725Z ^[[36;1mg++ --version | head -n 1^[[0m
+build & test	Show tool versions	2026-12-01T15:47:13.2281002Z ^[[36;1mcmake --version | head -n 1^[[0m
+build & test	Show tool versions	2026-12-01T15:47:13.2346546Z shell: /usr/bin/bash -e {0}
+build & test	Show tool versions	2026-12-01T15:47:13.2346831Z ##[endgroup]
+build & test	Show tool versions	2026-12-01T15:47:13.3046884Z ^[[0m^[[1mxmake v3.1.2+HEAD.5d21e9daf, A cross-platform build utility based on Lua^[[0m^[[0m
+build & test	Show tool versions	2026-12-01T15:47:13.3047801Z ^[[0mCopyright (C) 2015-present Ruki Wang, ^[[4mhttps://xmake.io^[[0m^[[0m
+build & test	Show tool versions	2026-12-01T15:47:13.3058045Z ^[[0m^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m_
+build & test	Show tool versions	2026-12-01T15:47:13.3061537Z ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m_^[[1;38;5;41m_^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m_^[[1;38;5;41m_^[[1;38;5;41m_^[[1;38;5;41m ^[[1;38;5;42m_^[[1;38;5;42m_^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m_^[[1;38;5;42m_^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m_^[[1;38;5;42m_^[[1;38;5;42m ^[[1;38;5;42m_^[[1;38;5;42m|^[[1;38;5;42m ^[[1;38;5;42m|^[[1;38;5;42m ^[[1;38;5;42m_^[[1;38;5;42m_^[[1;38;5;42m_^[[1;38;5;42m_^[[1;38;5;42m_^[[1;38;5;42m_
+build & test	Show tool versions	2026-12-01T15:47:13.3064651Z ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m\^[[1;38;5;41m ^[[1;38;5;41m\^[[1;38;5;41m/^[[1;38;5;41m ^[[1;38;5;41m/^[[1;38;5;41m ^[[1;38;5;41m|^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m\^[[1;38;5;42m/^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m|^[[1;38;5;42m/^[[1;38;5;42m ^[[1;38;5;42m_^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m|^[[1;38;5;42m ^[[1;38;5;42m|^[[1;38;5;42m/^[[1;38;5;42m ^[[1;38;5;42m/^[[1;38;5;42m ^[[1;38;5;42m_^[[1;38;5;42m_^[[1;38;5;42m ^[[1;38;5;42m\
+build & test	Show tool versions	2026-12-01T15:47:13.3067311Z ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m>^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m<^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m|^[[1;38;5;42m ^[[1;38;5;42m\^[[1;38;5;42m_^[[1;38;5;42m_^[[1;38;5;42m/^[[1;38;5;42m ^[[1;38;5;42m|^[[1;38;5;42m ^[[1;38;5;42m/^[[1;38;5;42m_^[[1;38;5;42m|^[[1;38;5;42m ^[[1;38;5;42m|^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m<^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m_^[[1;38;5;42m_^[[1;38;5;42m_^[[1;38;5;42m/
+build & test	Show tool versions	2026-12-01T15:47:13.3070180Z ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m/^[[1;38;5;41m_^[[1;38;5;41m/^[[1;38;5;41m\^[[1;38;5;41m_^[[1;38;5;41m\^[[1;38;5;41m_^[[1;38;5;41m|^[[1;38;5;42m_^[[1;38;5;42m|^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m|^[[1;38;5;42m_^[[1;38;5;42m|^[[1;38;5;42m\^[[1;38;5;42m_^[[1;38;5;42m_^[[1;38;5;42m ^[[1;38;5;42m\^[[1;38;5;42m|^[[1;38;5;42m_^[[1;38;5;42m|^[[1;38;5;42m\^[[1;38;5;42m_^[[1;38;5;42m\^[[1;38;5;42m_^[[1;38;5;42m_^[[1;38;5;42m_^[[1;38;5;42m_^[[1;38;5;42m|
+build & test	Show tool versions	2026-12-01T15:47:13.3072888Z ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;41m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42m ^[[1;38;5;42mb^[[1;38;5;42my^[[1;38;5;42m ^[[1;38;5;42mr^[[1;38;5;42mu^[[1;38;5;42mk^[[1;38;5;42mi^[[1;38;5;42m,^[[1;38;5;42m ^[[1;38;5;42mx^[[1;38;5;42mm^[[1;38;5;42ma^[[1;38;5;42mk^[[1;38;5;42me^[[1;38;5;42m.^[[1;38;5;42mi^[[1;38;5;42mo^[[0m
+build & test	Show tool versions	2026-12-01T15:47:13.3074372Z ^[[0m    👉  ^[[1mManual^[[0m: ^[[4mhttps://xmake.io/guide/quick-start^[[0m
+build & test	Show tool versions	2026-12-01T15:47:13.3074874Z     🙏  ^[[1mDonate^[[0m: ^[[4mhttps://xmake.io/about/sponsor^[[0m
+build & test	Show tool versions	2026-12-01T15:47:13.3075211Z ^[[0m
+build & test	Show tool versions	2026-12-01T15:47:13.3214743Z g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+build & test	Show tool versions	2026-12-01T15:47:13.3499006Z cmake version 3.31.6
+build & test	Configure	﻿2026-12-01T15:47:13.3537213Z ##[group]Run xmake f -y -m release
+build & test	Configure	2026-12-01T15:47:13.3537563Z ^[[36;1mxmake f -y -m release^[[0m
+build & test	Configure	2026-12-01T15:47:13.3600178Z shell: /usr/bin/bash -e {0}
+build & test	Configure	2026-12-01T15:47:13.3600450Z ##[endgroup]
+build & test	Configure	2026-12-01T15:47:13.4875165Z ^[[0mchecking for platform ... ^[[38;5;2;1mlinux (x86_64)^[[0m
+build & test	Configure	2026-12-01T15:47:19.4091546Z updating repositories .. ^[[0m^[[38;5;2mok^[[0m
+build & test	Configure	2026-12-01T15:47:21.1900180Z ^[[0m^[[38;5;3m  => ^[[0mdownload https://github.com/google/googletest/archive/refs/tags/v1.17.0.zip .. ^[[38;5;2;1mok^[[0m
+build & test	Configure	2026-12-01T15:47:21.4893690Z ^[[0m^[[38;5;3m  => ^[[0mdownload https://github.com/gabime/spdlog/archive/refs/tags/v1.17.0.zip .. ^[[38;5;2;1mok^[[0m
+build & test	Configure	2026-12-01T15:47:21.6024689Z ^[[0m^[[38;5;3m  => ^[[0mdownload https://github.com/pybind/pybind11/archive/refs/tags/v3.1.0.zip .. ^[[38;5;2;1mok^[[0m
+build & test	Configure	2026-12-01T15:47:31.1174111Z ^[[0m^[[38;5;3m  => ^[[0minstall spdlog v1.17.0 .. ^[[38;5;2;1mok^[[0m
+build & test	Configure	2026-12-01T15:47:31.2754054Z ^[[0m^[[38;5;3m  => ^[[0minstall pybind11 v3.1.0 .. ^[[38;5;2;1mok^[[0m
+build & test	Configure	2026-12-01T15:47:31.4164087Z ^[[0m^[[38;5;3m  => ^[[0mdownload https://github.com/ToruNiina/toml11/archive/refs/tags/v4.4.0.tar.gz .. ^[[38;5;2;1mok^[[0m
+build & test	Configure	2026-12-01T15:47:32.0470892Z ^[[0m^[[38;5;3m  => ^[[0mdownload https://github.com/boostorg/boost/releases/download/boost-1.92.0/boost-1.92.0-cmake.tar.gz .. ^[[38;5;2;1mok^[[0m
+build & test	Configure	2026-12-01T15:47:40.8240644Z ^[[0m^[[38;5;3m  => ^[[0minstall toml11 v4.4.0 .. ^[[38;5;2;1mok^[[0m
+build & test	Configure	2026-12-01T15:47:42.5180053Z ^[[0m^[[38;5;3m  => ^[[0minstall gtest v1.17.0 .. ^[[38;5;2;1mok^[[0m
+build & test	Configure	2026-12-01T15:47:43.5611346Z ^[[0m^[[38;5;3m  => ^[[0minstall boost 1.92.0 .. ^[[38;5;2;1mok^[[0m
+build & test	Configure	2026-12-01T15:47:46.0809015Z ^[[0m^[[38;5;3m  => ^[[0mclone https://github.com/chenshuo/muduo.git 2022.11.01 .. ^[[38;5;2;1mok^[[0m
+build & test	Configure	2026-12-01T15:47:56.5990354Z ^[[0m^[[38;5;3m  => ^[[0minstall muduo 2022.11.01 .. ^[[38;5;2;1mok^[[0m
+build & test	Configure	2026-12-01T15:47:56.7219418Z ^[[0m^[[1;38;5;3;1mwarning: ^[[38;5;3;1mAscend SDK not found^[[0m
+build & test	Configure	2026-12-01T15:47:56.7220327Z ^[[0m^[[1;38;5;3;1mwarning: ^[[38;5;3;1madd -v for getting more warnings ..^[[0m
+build & test	Run unit tests	﻿2026-12-01T15:47:56.7388753Z ##[group]Run set -o pipefail
+build & test	Run unit tests	2026-12-01T15:47:56.7389115Z ^[[36;1mset -o pipefail^[[0m
+build & test	Run unit tests	2026-12-01T15:47:56.7389354Z ^[[36;1mfailed=""^[[0m
+build & test	Run unit tests	2026-12-01T15:47:56.7389684Z ^[[36;1mfor t in test_block test_blockmeta test_block_cache test_config \^[[0m
+build & test	Run unit tests	2026-12-01T15:47:56.7390181Z ^[[36;1m         test_skiplist test_memtable test_sst test_utils test_wal \^[[0m
+build & test	Run unit tests	2026-12-01T15:47:56.7390592Z ^[[36;1m         test_lsm test_compact test_redis; do^[[0m
+build & test	Run unit tests	2026-12-01T15:47:56.7390896Z ^[[36;1m  echo "::group::$t"^[[0m
+build & test	Run unit tests	2026-12-01T15:47:56.7391174Z ^[[36;1m  if xmake run "$t" 2>&1 | tail -n 80; then^[[0m
+build & test	Run unit tests	2026-12-01T15:47:56.7391474Z ^[[36;1m    echo "PASS $t"^[[0m
+build & test	Run unit tests	2026-12-01T15:47:56.7391923Z ^[[36;1m  else^[[0m
+build & test	Run unit tests	2026-12-01T15:47:56.7392127Z ^[[36;1m    echo "FAIL $t"^[[0m
+build & test	Run unit tests	2026-12-01T15:47:56.7392726Z ^[[36;1m    failed="$failed $t"^[[0m
+build & test	Run unit tests	2026-12-01T15:47:56.7392994Z ^[[36;1m  fi^[[0m
+build & test	Run unit tests	2026-12-01T15:47:56.7393211Z ^[[36;1m  echo "::endgroup::"^[[0m
+build & test	Run unit tests	2026-12-01T15:47:56.7393446Z ^[[36;1mdone^[[0m
+build & test	Run unit tests	2026-12-01T15:47:56.7393656Z ^[[36;1mecho "failed targets:$failed"^[[0m
+build & test	Run unit tests	2026-12-01T15:47:56.7393980Z ^[[36;1mif [ -n "$failed" ]; then^[[0m
+build & test	Run unit tests	2026-12-01T15:47:56.7394233Z ^[[36;1m  exit 1^[[0m
+build & test	Run unit tests	2026-12-01T15:47:56.7394435Z ^[[36;1mfi^[[0m
+build & test	Run unit tests	2026-12-01T15:47:56.7457132Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+build & test	Run unit tests	2026-12-01T15:47:56.7457500Z ##[endgroup]
+build & test	Run unit tests	2026-12-01T15:47:56.7540584Z ##[group]test_block
+build & test	Run unit tests	2026-12-01T15:48:20.2168907Z ^[[0m^[[38;5;2;1m[ 20%]:^[[0m ^[[38;5;5;1m<test_block>^[[0m compiling.release test/test_block.cpp^[[0m
+build & test	Run unit tests	2026-12-01T15:48:20.2170005Z ^[[0m^[[38;5;2;1m[ 20%]:^[[0m ^[[38;5;5;1m<logger>^[[0m compiling.release src/logger/logger.cpp^[[0m
+build & test	Run unit tests	2026-12-01T15:48:20.2170899Z ^[[0m^[[38;5;2;1m[ 20%]:^[[0m ^[[38;5;5;1m<block>^[[0m compiling.release src/block/block_cache.cpp^[[0m
+build & test	Run unit tests	2026-12-01T15:48:20.2171578Z ^[[0m^[[38;5;2;1m[ 20%]:^[[0m ^[[38;5;5;1m<block>^[[0m compiling.release src/block/block.cpp^[[0m
+build & test	Run unit tests	2026-12-01T15:48:20.2172856Z ^[[0m^[[38;5;2;1m[ 20%]:^[[0m ^[[38;5;5;1m<block>^[[0m compiling.release src/block/block_iterator.cpp^[[0m
+build & test	Run unit tests	2026-12-01T15:48:20.2173917Z ^[[0m^[[38;5;2;1m[ 20%]:^[[0m ^[[38;5;5;1m<block>^[[0m compiling.release src/block/blockmeta.cpp^[[0m
+build & test	Run unit tests	2026-12-01T15:48:20.2174942Z ^[[0m^[[38;5;2;1m[ 25%]:^[[0m ^[[38;5;5;1m<config>^[[0m compiling.release src/config/config.cpp^[[0m
+build & test	Run unit tests	2026-12-01T15:48:20.2175941Z ^[[0m^[[38;5;2;1m[ 50%]:^[[0m ^[[38;5;5;1m<logger>^[[0m ^[[38;5;5;1marchiving.release liblogger.a^[[0m
+build & test	Run unit tests	2026-12-01T15:48:20.2176925Z ^[[0m^[[38;5;2;1m[ 65%]:^[[0m ^[[38;5;5;1m<config>^[[0m ^[[38;5;5;1marchiving.release libconfig.a^[[0m
+build & test	Run unit tests	2026-12-01T15:48:20.2177906Z ^[[0m^[[38;5;2;1m[ 70%]:^[[0m ^[[38;5;5;1m<block>^[[0m ^[[38;5;5;1marchiving.release libblock.a^[[0m
+build & test	Run unit tests	2026-12-01T15:48:20.2178892Z ^[[0m^[[38;5;2;1m[ 80%]:^[[0m ^[[38;5;5;1m<test_block>^[[0m ^[[38;5;5;1mlinking.release test_block^[[0m
+build & test	Run unit tests	2026-12-01T15:48:20.2179749Z [==========] Running 10 tests from 1 test suite.
+build & test	Run unit tests	2026-12-01T15:48:20.2180290Z [----------] Global test environment set-up.
+build & test	Run unit tests	2026-12-01T15:48:20.2180819Z [----------] 10 tests from BlockTest
+build & test	Run unit tests	2026-12-01T15:48:20.2181282Z [ RUN      ] BlockTest.DecodeTest
+build & test	Run unit tests	2026-12-01T15:48:20.2181767Z [       OK ] BlockTest.DecodeTest (0 ms)
+build & test	Run unit tests	2026-12-01T15:48:20.2182292Z [ RUN      ] BlockTest.EncodeTest
+build & test	Run unit tests	2026-12-01T15:48:20.2182979Z [       OK ] BlockTest.EncodeTest (0 ms)
+build & test	Run unit tests	2026-12-01T15:48:20.2183483Z [ RUN      ] BlockTest.BinarySearchTest
+build & test	Run unit tests	2026-12-01T15:48:20.2184017Z [       OK ] BlockTest.BinarySearchTest (0 ms)
+build & test	Run unit tests	2026-12-01T15:48:20.2184534Z [ RUN      ] BlockTest.EdgeCasesTest
+build & test	Run unit tests	2026-12-01T15:48:20.2185012Z [       OK ] BlockTest.EdgeCasesTest (0 ms)
+build & test	Run unit tests	2026-12-01T15:48:20.2185474Z [ RUN      ] BlockTest.LargeDataTest
+build & test	Run unit tests	2026-12-01T15:48:20.2185958Z [       OK ] BlockTest.LargeDataTest (0 ms)
+build & test	Run unit tests	2026-12-01T15:48:20.2186456Z [ RUN      ] BlockTest.ErrorHandlingTest
+build & test	Run unit tests	2026-12-01T15:48:20.2186992Z [       OK ] BlockTest.ErrorHandlingTest (0 ms)
+build & test	Run unit tests	2026-12-01T15:48:20.2187498Z [ RUN      ] BlockTest.IteratorTest
+build & test	Run unit tests	2026-12-01T15:48:20.2187991Z [       OK ] BlockTest.IteratorTest (0 ms)
+build & test	Run unit tests	2026-12-01T15:48:20.2188467Z [ RUN      ] BlockTest.PredicateTest
+build & test	Run unit tests	2026-12-01T15:48:20.2189131Z Config file not found or unreadable: config.toml, using default configuration
+build & test	Run unit tests	2026-12-01T15:48:20.2195986Z An unexpected error occurred while loading configuration from config.toml: toml::parse: error opening file "config.toml"
+build & test	Run unit tests	2026-12-01T15:48:20.2197093Z [       OK ] BlockTest.PredicateTest (0 ms)
+build & test	Run unit tests	2026-12-01T15:48:20.2197639Z [ RUN      ] BlockTest.TrancIteratorTest
+build & test	Run unit tests	2026-12-01T15:48:20.2198182Z [       OK ] BlockTest.TrancIteratorTest (0 ms)
+build & test	Run unit tests	2026-12-01T15:48:20.2198731Z [ RUN      ] BlockTest.TrancPredicateTest
+build & test	Run unit tests	2026-12-01T15:48:20.2199293Z [       OK ] BlockTest.TrancPredicateTest (0 ms)
+build & test	Run unit tests	2026-12-01T15:48:20.2199880Z [----------] 10 tests from BlockTest (0 ms total)
+build & test	Run unit tests	2026-12-01T15:48:20.2200256Z 
+build & test	Run unit tests	2026-12-01T15:48:20.2200737Z [----------] Global test environment tear-down
+build & test	Run unit tests	2026-12-01T15:48:20.2201313Z [==========] 10 tests from 1 test suite ran. (0 ms total)
+build & test	Run unit tests	2026-12-01T15:48:20.2201866Z [  PASSED  ] 10 tests.
+build & test	Run unit tests	2026-12-01T15:48:20.2203201Z ^[[0m^[[1;38;5;3;1mwarning: ^[[38;5;3;1m$(buildir) has been deprecated, please use $(builddir)^[[0m
+build & test	Run unit tests	2026-12-01T15:48:20.2203970Z PASS test_block
+build & test	Run unit tests	2026-12-01T15:48:20.2204769Z ##[endgroup]
+build & test	Run unit tests	2026-12-01T15:48:20.2205377Z ##[group]test_blockmeta
+build & test	Run unit tests	2026-12-01T15:48:22.6597100Z ^[[0m^[[38;5;2;1m[ 20%]:^[[0m ^[[38;5;5;1m<test_blockmeta>^[[0m compiling.release test/test_blockmeta.cpp^[[0m
+build & test	Run unit tests	2026-12-01T15:48:22.6598349Z ^[[0m^[[38;5;2;1m[ 84%]:^[[0m ^[[38;5;5;1m<test_blockmeta>^[[0m ^[[38;5;5;1mlinking.release test_blockmeta^[[0m
+build & test	Run unit tests	2026-12-01T15:48:22.6599165Z [==========] Running 6 tests from 1 test suite.
+build & test	Run unit tests	2026-12-01T15:48:22.6599705Z [----------] Global test environment set-up.
+build & test	Run unit tests	2026-12-01T15:48:22.6600223Z [----------] 6 tests from BlockMetaTest
+build & test	Run unit tests	2026-12-01T15:48:22.6600746Z [ RUN      ] BlockMetaTest.BasicEncodeDecodeTest
+build & test	Run unit tests	2026-12-01T15:48:22.6601362Z [       OK ] BlockMetaTest.BasicEncodeDecodeTest (0 ms)
+build & test	Run unit tests	2026-12-01T15:48:22.6602014Z [ RUN      ] BlockMetaTest.EmptyMetaTest
+build & test	Run unit tests	2026-12-01T15:48:22.6602872Z [       OK ] BlockMetaTest.EmptyMetaTest (0 ms)
+build & test	Run unit tests	2026-12-01T15:48:22.6603504Z [ RUN      ] BlockMetaTest.SpecialCharTest
+build & test	Run unit tests	2026-12-01T15:48:22.6604108Z [       OK ] BlockMetaTest.SpecialCharTest (0 ms)
+build & test	Run unit tests	2026-12-01T15:48:22.6604756Z [ RUN      ] BlockMetaTest.ErrorHandlingTest
+build & test	Run unit tests	2026-12-01T15:48:22.6605374Z [       OK ] BlockMetaTest.ErrorHandlingTest (0 ms)
+build & test	Run unit tests	2026-12-01T15:48:22.6606010Z [ RUN      ] BlockMetaTest.LargeDataTest
+build & test	Run unit tests	2026-12-01T15:48:22.6606544Z [       OK ] BlockMetaTest.LargeDataTest (0 ms)
+build & test	Run unit tests	2026-12-01T15:48:22.6607069Z [ RUN      ] BlockMetaTest.OrderTest
+build & test	Run unit tests	2026-12-01T15:48:22.6607443Z [       OK ] BlockMetaTest.OrderTest (0 ms)
+build & test	Run unit tests	2026-12-01T15:48:22.6607792Z [----------] 6 tests from BlockMetaTest (0 ms total)
+build & test	Run unit tests	2026-12-01T15:48:22.6608018Z 
+build & test	Run unit tests	2026-12-01T15:48:22.6608147Z [----------] Global test environment tear-down
+build & test	Run unit tests	2026-12-01T15:48:22.6608488Z [==========] 6 tests from 1 test suite ran. (0 ms total)
+build & test	Run unit tests	2026-12-01T15:48:22.6608793Z [  PASSED  ] 6 tests.
+build & test	Run unit tests	2026-12-01T15:48:22.6609308Z ^[[0m^[[1;38;5;3;1mwarning: ^[[38;5;3;1m$(buildir) has been deprecated, please use $(builddir)^[[0m
+build & test	Run unit tests	2026-12-01T15:48:22.6609740Z PASS test_blockmeta
+build & test	Run unit tests	2026-12-01T15:48:22.6610397Z ##[endgroup]
+build & test	Run unit tests	2026-12-01T15:48:22.6610775Z ##[group]test_block_cache
+build & test	Run unit tests	2026-12-01T15:48:24.8502660Z ^[[0m^[[38;5;2;1m[ 20%]:^[[0m ^[[38;5;5;1m<test_block_cache>^[[0m compiling.release test/test_block_cache.cpp^[[0m
+build & test	Run unit tests	2026-12-01T15:48:24.8504104Z ^[[0m^[[38;5;2;1m[ 84%]:^[[0m ^[[38;5;5;1m<test_block_cache>^[[0m ^[[38;5;5;1mlinking.release test_block_cache^[[0m
+build & test	Run unit tests	2026-12-01T15:48:24.8504749Z [==========] Running 4 tests from 1 test suite.
+build & test	Run unit tests	2026-12-01T15:48:24.8505137Z [----------] Global test environment set-up.
+build & test	Run unit tests	2026-12-01T15:48:24.8505500Z [----------] 4 tests from BlockCacheTest
+build & test	Run unit tests	2026-12-01T15:48:24.8505848Z [ RUN      ] BlockCacheTest.PutAndGet
+build & test	Run unit tests	2026-12-01T15:48:24.8506262Z [       OK ] BlockCacheTest.PutAndGet (0 ms)
+build & test	Run unit tests	2026-12-01T15:48:24.8506894Z [ RUN      ] BlockCacheTest.CacheEviction1
+build & test	Run unit tests	2026-12-01T15:48:24.8507515Z [       OK ] BlockCacheTest.CacheEviction1 (0 ms)
+build & test	Run unit tests	2026-12-01T15:48:24.8508128Z [ RUN      ] BlockCacheTest.CacheEviction2
+build & test	Run unit tests	2026-12-01T15:48:24.8508728Z [       OK ] BlockCacheTest.CacheEviction2 (0 ms)
+build & test	Run unit tests	2026-12-01T15:48:24.8509401Z [ RUN      ] BlockCacheTest.HitRate
+build & test	Run unit tests	2026-12-01T15:48:24.8510503Z [       OK ] BlockCacheTest.HitRate (0 ms)
+build & test	Run unit tests	2026-12-01T15:48:24.8511184Z [----------] 4 tests from BlockCacheTest (0 ms total)
+build & test	Run unit tests	2026-12-01T15:48:24.8511640Z 
+build & test	Run unit tests	2026-12-01T15:48:24.8511860Z [----------] Global test environment tear-down
+build & test	Run unit tests	2026-12-01T15:48:24.8512741Z [==========] 4 tests from 1 test suite ran. (0 ms total)
+build & test	Run unit tests	2026-12-01T15:48:24.8513512Z [  PASSED  ] 4 tests.
+build & test	Run unit tests	2026-12-01T15:48:24.8514382Z ^[[0m^[[1;38;5;3;1mwarning: ^[[38;5;3;1m$(buildir) has been deprecated, please use $(builddir)^[[0m
+build & test	Run unit tests	2026-12-01T15:48:24.8515211Z PASS test_block_cache
+build & test	Run unit tests	2026-12-01T15:48:24.8516110Z ##[endgroup]
+build & test	Run unit tests	2026-12-01T15:48:24.8517022Z ##[group]test_config
+build & test	Run unit tests	2026-12-01T15:48:26.5851854Z ^[[0m^[[38;5;2;1m[ 23%]:^[[0m ^[[38;5;5;1m<test_config>^[[0m compiling.release test/test_config.cpp^[[0m
+build & test	Run unit tests	2026-12-01T15:48:26.5853014Z ^[[0m^[[38;5;2;1m[ 79%]:^[[0m ^[[38;5;5;1m<test_config>^[[0m ^[[38;5;5;1mlinking.release test_config^[[0m
+build & test	Run unit tests	2026-12-01T15:48:26.5853747Z [==========] Running 1 test from 1 test suite.
+build & test	Run unit tests	2026-12-01T15:48:26.5854326Z [----------] Global test environment set-up.
+build & test	Run unit tests	2026-12-01T15:48:26.5854816Z [----------] 1 test from ConfigTest
+build & test	Run unit tests	2026-12-01T15:48:26.5855287Z [ RUN      ] ConfigTest.BasicTest
+build & test	Run unit tests	2026-12-01T15:48:26.5855763Z [       OK ] ConfigTest.BasicTest (0 ms)
+build & test	Run unit tests	2026-12-01T15:48:26.5856297Z [----------] 1 test from ConfigTest (0 ms total)
+build & test	Run unit tests	2026-12-01T15:48:26.5856660Z 
+build & test	Run unit tests	2026-12-01T15:48:26.5856866Z [----------] Global test environment tear-down
+build & test	Run unit tests	2026-12-01T15:48:26.5857440Z [==========] 1 test from 1 test suite ran. (0 ms total)
+build & test	Run unit tests	2026-12-01T15:48:26.5857801Z [  PASSED  ] 1 test.
+build & test	Run unit tests	2026-12-01T15:48:26.5858287Z ^[[0m^[[1;38;5;3;1mwarning: ^[[38;5;3;1m$(buildir) has been deprecated, please use $(builddir)^[[0m
+build & test	Run unit tests	2026-12-01T15:48:26.5858749Z PASS test_config
+build & test	Run unit tests	2026-12-01T15:48:26.5859320Z ##[endgroup]
+build & test	Run unit tests	2026-12-01T15:48:26.5859681Z ##[group]test_skiplist
+build & test	Run unit tests	2026-12-01T15:48:36.5041902Z ^[[0m^[[38;5;2;1m[ 23%]:^[[0m ^[[38;5;5;1m<test_skiplist>^[[0m compiling.release test/test_skiplist.cpp^[[0m
+build & test	Run unit tests	2026-12-01T15:48:36.5043382Z ^[[0m^[[38;5;2;1m[ 31%]:^[[0m ^[[38;5;5;1m<skiplist>^[[0m compiling.release src/skiplist/skipList.cpp^[[0m
+build & test	Run unit tests	2026-12-01T15:48:36.5044527Z ^[[0m^[[38;5;2;1m[ 63%]:^[[0m ^[[38;5;5;1m<skiplist>^[[0m ^[[38;5;5;1marchiving.release libskiplist.a^[[0m
+build & test	Run unit tests	2026-12-01T15:48:36.5045609Z ^[[0m^[[38;5;2;1m[ 71%]:^[[0m ^[[38;5;5;1m<test_skiplist>^[[0m ^[[38;5;5;1mlinking.release test_skiplist^[[0m
+build & test	Run unit tests	2026-12-01T15:48:36.5046369Z [==========] Running 12 tests from 1 test suite.
+build & test	Run unit tests	2026-12-01T15:48:36.5046913Z [----------] Global test environment set-up.
+build & test	Run unit tests	2026-12-01T15:48:36.5047426Z [----------] 12 tests from SkipListTest
+build & test	Run unit tests	2026-12-01T15:48:36.5047942Z [ RUN      ] SkipListTest.BasicOperations
+build & test	Run unit tests	2026-12-01T15:48:36.5048505Z [       OK ] SkipListTest.BasicOperations (0 ms)
+build & test	Run unit tests	2026-12-01T15:48:36.5049085Z [ RUN      ] SkipListTest.LargeScaleInsertAndGet
+build & test	Run unit tests	2026-12-01T15:48:36.5049690Z [       OK ] SkipListTest.LargeScaleInsertAndGet (7 ms)
+build & test	Run unit tests	2026-12-01T15:48:36.5050284Z [ RUN      ] SkipListTest.LargeScaleRemove
+build & test	Run unit tests	2026-12-01T15:48:36.5050780Z [       OK ] SkipListTest.LargeScaleRemove (6 ms)
+build & test	Run unit tests	2026-12-01T15:48:36.5051134Z [ RUN      ] SkipListTest.DuplicateInsert
+build & test	Run unit tests	2026-12-01T15:48:36.5051462Z [       OK ] SkipListTest.DuplicateInsert (0 ms)
+build & test	Run unit tests	2026-12-01T15:48:36.5051779Z [ RUN      ] SkipListTest.EmptySkipList
+build & test	Run unit tests	2026-12-01T15:48:36.5052093Z [       OK ] SkipListTest.EmptySkipList (0 ms)
+build & test	Run unit tests	2026-12-01T15:48:36.5052674Z [ RUN      ] SkipListTest.RandomInsertAndRemove
+build & test	Run unit tests	2026-12-01T15:48:36.5053065Z [       OK ] SkipListTest.RandomInsertAndRemove (7 ms)
+build & test	Run unit tests	2026-12-01T15:48:36.5053422Z [ RUN      ] SkipListTest.MemorySizeTracking
+build & test	Run unit tests	2026-12-01T15:48:36.5053755Z [       OK ] SkipListTest.MemorySizeTracking (0 ms)
+build & test	Run unit tests	2026-12-01T15:48:36.5054073Z [ RUN      ] SkipListTest.Iterator
+build & test	Run unit tests	2026-12-01T15:48:36.5054345Z [       OK ] SkipListTest.Iterator (0 ms)
+build & test	Run unit tests	2026-12-01T15:48:36.5054639Z [ RUN      ] SkipListTest.IteratorPreffix
+build & test	Run unit tests	2026-12-01T15:48:36.5054950Z [       OK ] SkipListTest.IteratorPreffix (0 ms)
+build & test	Run unit tests	2026-12-01T15:48:36.5055273Z [ RUN      ] SkipListTest.ItersPredicate_Base
+build & test	Run unit tests	2026-12-01T15:48:36.5055604Z [       OK ] SkipListTest.ItersPredicate_Base (0 ms)
+build & test	Run unit tests	2026-12-01T15:48:36.5056289Z [ RUN      ] SkipListTest.ItersPredicate_Large
+build & test	Run unit tests	2026-12-01T15:48:36.5056629Z [       OK ] SkipListTest.ItersPredicate_Large (6 ms)
+build & test	Run unit tests	2026-12-01T15:48:36.5056943Z [ RUN      ] SkipListTest.TransactionId
+build & test	Run unit tests	2026-12-01T15:48:36.5057237Z [       OK ] SkipListTest.TransactionId (0 ms)
+build & test	Run unit tests	2026-12-01T15:48:36.5057556Z [----------] 12 tests from SkipListTest (27 ms total)
+build & test	Run unit tests	2026-12-01T15:48:36.5057775Z 
+build & test	Run unit tests	2026-12-01T15:48:36.5057894Z [----------] Global test environment tear-down
+build & test	Run unit tests	2026-12-01T15:48:36.5058253Z [==========] 12 tests from 1 test suite ran. (27 ms total)
+build & test	Run unit tests	2026-12-01T15:48:36.5058741Z [  PASSED  ] 12 tests.
+build & test	Run unit tests	2026-12-01T15:48:36.5059334Z ^[[0m^[[1;38;5;3;1mwarning: ^[[38;5;3;1m$(buildir) has been deprecated, please use $(builddir)^[[0m
+build & test	Run unit tests	2026-12-01T15:48:36.5077845Z PASS test_skiplist
+build & test	Run unit tests	2026-12-01T15:48:36.5078453Z ##[endgroup]
+build & test	Run unit tests	2026-12-01T15:48:36.5078827Z ##[group]test_memtable
+build & test	Run unit tests	2026-12-01T15:48:50.7268816Z ^[[0m^[[38;5;2;1m[ 19%]:^[[0m ^[[38;5;5;1m<test_memtable>^[[0m compiling.release test/test_memtable.cpp^[[0m
+build & test	Run unit tests	2026-12-01T15:48:50.7270080Z ^[[0m^[[38;5;2;1m[ 21%]:^[[0m ^[[38;5;5;1m<memtable>^[[0m compiling.release src/memtable/memtable.cpp^[[0m
+build & test	Run unit tests	2026-12-01T15:48:50.7271171Z ^[[0m^[[38;5;2;1m[ 23%]:^[[0m ^[[38;5;5;1m<iterator>^[[0m compiling.release src/iterator/iterator.cpp^[[0m
+build & test	Run unit tests	2026-12-01T15:48:50.7272176Z ^[[0m^[[38;5;2;1m[ 25%]:^[[0m ^[[38;5;5;1m<sst>^[[0m compiling.release src/sst/sst.cpp^[[0m
+build & test	Run unit tests	2026-12-01T15:48:50.7273345Z ^[[0m^[[38;5;2;1m[ 25%]:^[[0m ^[[38;5;5;1m<sst>^[[0m compiling.release src/sst/sst_iterator.cpp^[[0m
+build & test	Run unit tests	2026-12-01T15:48:50.7274393Z ^[[0m^[[38;5;2;1m[ 25%]:^[[0m ^[[38;5;5;1m<sst>^[[0m compiling.release src/sst/concact_iterator.cpp^[[0m
+build & test	Run unit tests	2026-12-01T15:48:50.7275437Z ^[[0m^[[38;5;2;1m[ 36%]:^[[0m ^[[38;5;5;1m<utils>^[[0m compiling.release src/utils/std_file.cpp^[[0m
+build & test	Run unit tests	2026-12-01T15:48:50.7276456Z ^[[0m^[[38;5;2;1m[ 38%]:^[[0m ^[[38;5;5;1m<utils>^[[0m compiling.release src/utils/bloom_filter.cpp^[[0m
+build & test	Run unit tests	2026-12-01T15:48:50.7277464Z ^[[0m^[[38;5;2;1m[ 41%]:^[[0m ^[[38;5;5;1m<utils>^[[0m compiling.release src/utils/files.cpp^[[0m
+build & test	Run unit tests	2026-12-01T15:48:50.7278488Z ^[[0m^[[38;5;2;1m[ 43%]:^[[0m ^[[38;5;5;1m<utils>^[[0m compiling.release src/utils/mmap_file.cpp^[[0m
+build & test	Run unit tests	2026-12-01T15:48:50.7279542Z ^[[0m^[[38;5;2;1m[ 51%]:^[[0m ^[[38;5;5;1m<iterator>^[[0m ^[[38;5;5;1marchiving.release libiterator.a^[[0m
+build & test	Run unit tests	2026-12-01T15:48:50.7280593Z ^[[0m^[[38;5;2;1m[ 73%]:^[[0m ^[[38;5;5;1m<utils>^[[0m ^[[38;5;5;1marchiving.release libutils.a^[[0m
+build & test	Run unit tests	2026-12-01T15:48:50.7281659Z ^[[0m^[[38;5;2;1m[ 75%]:^[[0m ^[[38;5;5;1m<sst>^[[0m ^[[38;5;5;1marchiving.release libsst.a^[[0m
+build & test	Run unit tests	2026-12-01T15:48:50.7282885Z ^[[0m^[[38;5;2;1m[ 86%]:^[[0m ^[[38;5;5;1m<memtable>^[[0m ^[[38;5;5;1marchiving.release libmemtable.a^[[0m
+build & test	Run unit tests	2026-12-01T15:48:50.7283985Z ^[[0m^[[38;5;2;1m[ 88%]:^[[0m ^[[38;5;5;1m<test_memtable>^[[0m ^[[38;5;5;1mlinking.release test_memtable^[[0m
+build & test	Run unit tests	2026-12-01T15:48:50.7284742Z [==========] Running 12 tests from 1 test suite.
+build & test	Run unit tests	2026-12-01T15:48:50.7285299Z [----------] Global test environment set-up.
+build & test	Run unit tests	2026-12-01T15:48:50.7285812Z [----------] 12 tests from MemTableTest
+build & test	Run unit tests	2026-12-01T15:48:50.7286324Z [ RUN      ] MemTableTest.BasicOperations
+build & test	Run unit tests	2026-12-01T15:48:50.7286889Z [       OK ] MemTableTest.BasicOperations (0 ms)
+build & test	Run unit tests	2026-12-01T15:48:50.7287462Z [ RUN      ] MemTableTest.RemoveOperations
+build & test	Run unit tests	2026-12-01T15:48:50.7288029Z [       OK ] MemTableTest.RemoveOperations (0 ms)
+build & test	Run unit tests	2026-12-01T15:48:50.7288619Z [ RUN      ] MemTableTest.FrozenTableOperations
+build & test	Run unit tests	2026-12-01T15:48:50.7289100Z [       OK ] MemTableTest.FrozenTableOperations (0 ms)
+build & test	Run unit tests	2026-12-01T15:48:50.7289451Z [ RUN      ] MemTableTest.LargeScaleOperations
+build & test	Run unit tests	2026-12-01T15:48:50.7289782Z [       OK ] MemTableTest.LargeScaleOperations (0 ms)
+build & test	Run unit tests	2026-12-01T15:48:50.7290116Z [ RUN      ] MemTableTest.MemorySizeTracking
+build & test	Run unit tests	2026-12-01T15:48:50.7290443Z [       OK ] MemTableTest.MemorySizeTracking (0 ms)
+build & test	Run unit tests	2026-12-01T15:48:50.7290778Z [ RUN      ] MemTableTest.MultipleFrozenTables
+build & test	Run unit tests	2026-12-01T15:48:50.7291103Z [       OK ] MemTableTest.MultipleFrozenTables (0 ms)
+build & test	Run unit tests	2026-12-01T15:48:50.7291449Z [ RUN      ] MemTableTest.IteratorComplexOperations
+build & test	Run unit tests	2026-12-01T15:48:50.7291814Z [       OK ] MemTableTest.IteratorComplexOperations (0 ms)
+build & test	Run unit tests	2026-12-01T15:48:50.7292827Z [ RUN      ] MemTableTest.ConcurrentOperations
+build & test	Run unit tests	2026-12-01T15:48:50.7293167Z [       OK ] MemTableTest.ConcurrentOperations (602 ms)
+build & test	Run unit tests	2026-12-01T15:48:50.7293488Z [ RUN      ] MemTableTest.PreffixIter
+build & test	Run unit tests	2026-12-01T15:48:50.7293775Z [       OK ] MemTableTest.PreffixIter (0 ms)
+build & test	Run unit tests	2026-12-01T15:48:50.7294081Z [ RUN      ] MemTableTest.IteratorPreffix
+build & test	Run unit tests	2026-12-01T15:48:50.7294385Z [       OK ] MemTableTest.IteratorPreffix (0 ms)
+build & test	Run unit tests	2026-12-01T15:48:50.7294701Z [ RUN      ] MemTableTest.ItersPredicate_Base
+build & test	Run unit tests	2026-12-01T15:48:50.7295024Z [       OK ] MemTableTest.ItersPredicate_Base (0 ms)
+build & test	Run unit tests	2026-12-01T15:48:50.7295538Z [ RUN      ] MemTableTest.ItersPredicate_Large
+build & test	Run unit tests	2026-12-01T15:48:50.7295859Z [       OK ] MemTableTest.ItersPredicate_Large (8 ms)
+build & test	Run unit tests	2026-12-01T15:48:50.7296217Z [----------] 12 tests from MemTableTest (612 ms total)
+build & test	Run unit tests	2026-12-01T15:48:50.7296432Z 
+build & test	Run unit tests	2026-12-01T15:48:50.7296584Z [----------] Global test environment tear-down
+build & test	Run unit tests	2026-12-01T15:48:50.7296912Z [==========] 12 tests from 1 test suite ran. (612 ms total)
+build & test	Run unit tests	2026-12-01T15:48:50.7297208Z [  PASSED  ] 12 tests.
+build & test	Run unit tests	2026-12-01T15:48:50.7297681Z ^[[0m^[[1;38;5;3;1mwarning: ^[[38;5;3;1m$(buildir) has been deprecated, please use $(builddir)^[[0m
+build & test	Run unit tests	2026-12-01T15:48:50.7298095Z PASS test_memtable
+build & test	Run unit tests	2026-12-01T15:48:50.7298658Z ##[endgroup]
+build & test	Run unit tests	2026-12-01T15:48:50.7298999Z ##[group]test_sst
+build & test	Run unit tests	2026-12-01T15:48:53.9691917Z ^[[0m^[[38;5;2;1m[ 18%]:^[[0m ^[[38;5;5;1m<test_sst>^[[0m compiling.release test/test_sst.cpp^[[0m
+build & test	Run unit tests	2026-12-01T15:48:53.9693170Z ^[[0m^[[38;5;2;1m[ 89%]:^[[0m ^[[38;5;5;1m<test_sst>^[[0m ^[[38;5;5;1mlinking.release test_sst^[[0m
+build & test	Run unit tests	2026-12-01T15:48:53.9693856Z [==========] Running 8 tests from 1 test suite.
+build & test	Run unit tests	2026-12-01T15:48:53.9694370Z [----------] Global test environment set-up.
+build & test	Run unit tests	2026-12-01T15:48:53.9694731Z [----------] 8 tests from SSTTest
+build & test	Run unit tests	2026-12-01T15:48:53.9695036Z [ RUN      ] SSTTest.BasicWriteAndRead
+build & test	Run unit tests	2026-12-01T15:48:53.9695373Z [       OK ] SSTTest.BasicWriteAndRead (1 ms)
+build & test	Run unit tests	2026-12-01T15:48:53.9695707Z [ RUN      ] SSTTest.BlockSplitting
+build & test	Run unit tests	2026-12-01T15:48:53.9696037Z [       OK ] SSTTest.BlockSplitting (0 ms)
+build & test	Run unit tests	2026-12-01T15:48:53.9696356Z [ RUN      ] SSTTest.KeySearch
+build & test	Run unit tests	2026-12-01T15:48:53.9696638Z test/test_sst.cpp:107: Failure
+build & test	Run unit tests	2026-12-01T15:48:53.9696908Z Value of: value.has_value()
+build & test	Run unit tests	2026-12-01T15:48:53.9697163Z   Actual: false
+build & test	Run unit tests	2026-12-01T15:48:53.9697382Z Expected: true
+build & test	Run unit tests	2026-12-01T15:48:53.9697513Z 
+build & test	Run unit tests	2026-12-01T15:48:53.9697614Z test/test_sst.cpp:108: Failure
+build & test	Run unit tests	2026-12-01T15:48:53.9697899Z Expected equality of these values:
+build & test	Run unit tests	2026-12-01T15:48:53.9698173Z   *value
+build & test	Run unit tests	2026-12-01T15:48:53.9698380Z     Which is: "key50"
+build & test	Run unit tests	2026-12-01T15:48:53.9698610Z   "value50"
+build & test	Run unit tests	2026-12-01T15:48:53.9698743Z 
+build & test	Run unit tests	2026-12-01T15:48:53.9698889Z [  FAILED  ] SSTTest.KeySearch (0 ms)
+build & test	Run unit tests	2026-12-01T15:48:53.9699194Z [ RUN      ] SSTTest.Metadata
+build & test	Run unit tests	2026-12-01T15:48:53.9699464Z [       OK ] SSTTest.Metadata (0 ms)
+build & test	Run unit tests	2026-12-01T15:48:53.9699760Z [ RUN      ] SSTTest.EmptySST
+build & test	Run unit tests	2026-12-01T15:48:53.9700036Z [       OK ] SSTTest.EmptySST (0 ms)
+build & test	Run unit tests	2026-12-01T15:48:53.9700319Z [ RUN      ] SSTTest.ReopenSST
+build & test	Run unit tests	2026-12-01T15:48:53.9700586Z [       OK ] SSTTest.ReopenSST (0 ms)
+build & test	Run unit tests	2026-12-01T15:48:53.9700858Z [ RUN      ] SSTTest.LargeSST
+build & test	Run unit tests	2026-12-01T15:48:53.9701113Z test/test_sst.cpp:190: Failure
+build & test	Run unit tests	2026-12-01T15:48:53.9701366Z Value of: value.has_value()
+build & test	Run unit tests	2026-12-01T15:48:53.9701610Z   Actual: false
+build & test	Run unit tests	2026-12-01T15:48:53.9701811Z Expected: true
+build & test	Run unit tests	2026-12-01T15:48:53.9701934Z 
+build & test	Run unit tests	2026-12-01T15:48:53.9702031Z test/test_sst.cpp:196: Failure
+build & test	Run unit tests	2026-12-01T15:48:53.9702287Z Expected equality of these values:
+build & test	Run unit tests	2026-12-01T15:48:53.9702741Z   *value
+build & test	Run unit tests	2026-12-01T15:48:53.9702938Z     Which is: "500"
+build & test	Run unit tests	2026-12-01T15:48:53.9703158Z   expected_value
+build & test	Run unit tests	2026-12-01T15:48:53.9703381Z     Which is: "val500"
+build & test	Run unit tests	2026-12-01T15:48:53.9703518Z 
+build & test	Run unit tests	2026-12-01T15:48:53.9703629Z test/test_sst.cpp:190: Failure
+build & test	Run unit tests	2026-12-01T15:48:53.9703886Z Value of: value.has_value()
+build & test	Run unit tests	2026-12-01T15:48:53.9704124Z   Actual: false
+build & test	Run unit tests	2026-12-01T15:48:53.9704335Z Expected: true
+build & test	Run unit tests	2026-12-01T15:48:53.9704459Z 
+build & test	Run unit tests	2026-12-01T15:48:53.9704560Z test/test_sst.cpp:196: Failure
+build & test	Run unit tests	2026-12-01T15:48:53.9705478Z Expected equality of these values:
+build & test	Run unit tests	2026-12-01T15:48:53.9705872Z   *value
+build & test	Run unit tests	2026-12-01T15:48:53.9706183Z     Which is: "999"
+build & test	Run unit tests	2026-12-01T15:48:53.9706501Z   expected_value
+build & test	Run unit tests	2026-12-01T15:48:53.9706829Z     Which is: "val999"
+build & test	Run unit tests	2026-12-01T15:48:53.9707055Z 
+build & test	Run unit tests	2026-12-01T15:48:53.9707218Z [  FAILED  ] SSTTest.LargeSST (12 ms)
+build & test	Run unit tests	2026-12-01T15:48:53.9707673Z [ RUN      ] SSTTest.LargeSSTPredicate
+build & test	Run unit tests	2026-12-01T15:48:53.9708104Z test/test_sst.cpp:239: Failure
+build & test	Run unit tests	2026-12-01T15:48:53.9708475Z Expected equality of these values:
+build & test	Run unit tests	2026-12-01T15:48:53.9708748Z   iter_begin.key()
+build & test	Run unit tests	2026-12-01T15:48:53.9708970Z     Which is: "key043"
+build & test	Run unit tests	2026-12-01T15:48:53.9709708Z   "key200"
+build & test	Run unit tests	2026-12-01T15:48:53.9709826Z 
+build & test	Run unit tests	2026-12-01T15:48:53.9709922Z unknown file: Failure
+build & test	Run unit tests	2026-12-01T15:48:53.9710286Z C++ exception with description "Iterator is invalid" thrown in the test body.
+build & test	Run unit tests	2026-12-01T15:48:53.9710618Z 
+build & test	Run unit tests	2026-12-01T15:48:53.9710752Z [  FAILED  ] SSTTest.LargeSSTPredicate (12 ms)
+build & test	Run unit tests	2026-12-01T15:48:53.9711084Z [----------] 8 tests from SSTTest (28 ms total)
+build & test	Run unit tests	2026-12-01T15:48:53.9711292Z 
+build & test	Run unit tests	2026-12-01T15:48:53.9711409Z [----------] Global test environment tear-down
+build & test	Run unit tests	2026-12-01T15:48:53.9711731Z [==========] 8 tests from 1 test suite ran. (28 ms total)
+build & test	Run unit tests	2026-12-01T15:48:53.9712040Z [  PASSED  ] 5 tests.
+build & test	Run unit tests	2026-12-01T15:48:53.9712269Z [  FAILED  ] 3 tests, listed below:
+build & test	Run unit tests	2026-12-01T15:48:53.9717292Z [  FAILED  ] SSTTest.KeySearch
+build & test	Run unit tests	2026-12-01T15:48:53.9717770Z [  FAILED  ] SSTTest.LargeSST
+build & test	Run unit tests	2026-12-01T15:48:53.9718238Z [  FAILED  ] SSTTest.LargeSSTPredicate
+build & test	Run unit tests	2026-12-01T15:48:53.9718631Z 
+build & test	Run unit tests	2026-12-01T15:48:53.9718786Z  3 FAILED TESTS
+build & test	Run unit tests	2026-12-01T15:48:53.9720033Z ^[[0m^[[1;38;5;1;1merror: ^[[0mexecv(/home/runner/work/tiny-lsm/tiny-lsm/build/linux/x86_64/release/test_sst ) failed(1), unknown reason^[[0m
+build & test	Run unit tests	2026-12-01T15:48:53.9721504Z ^[[0m^[[1;38;5;3;1mwarning: ^[[38;5;3;1m$(buildir) has been deprecated, please use $(builddir)^[[0m
+build & test	Run unit tests	2026-12-01T15:48:53.9722260Z FAIL test_sst
+build & test	Run unit tests	2026-12-01T15:48:53.9723481Z ##[endgroup]
+build & test	Run unit tests	2026-12-01T15:48:53.9724141Z ##[group]test_utils
+build & test	Run unit tests	2026-12-01T15:48:56.0666774Z ^[[0m^[[38;5;2;1m[ 18%]:^[[0m ^[[38;5;5;1m<test_utils>^[[0m compiling.release test/test_utils.cpp^[[0m
+build & test	Run unit tests	2026-12-01T15:48:56.0668093Z ^[[0m^[[38;5;2;1m[ 82%]:^[[0m ^[[38;5;5;1m<test_utils>^[[0m ^[[38;5;5;1mlinking.release test_utils^[[0m
+build & test	Run unit tests	2026-12-01T15:48:56.0668992Z [==========] Running 1 test from 1 test suite.
+build & test	Run unit tests	2026-12-01T15:48:56.0669443Z [----------] Global test environment set-up.
+build & test	Run unit tests	2026-12-01T15:48:56.0669870Z [----------] 1 test from BloomFilterTest
+build & test	Run unit tests	2026-12-01T15:48:56.0670356Z [ RUN      ] BloomFilterTest.ComprehensiveTest
+build & test	Run unit tests	2026-12-01T15:48:56.0671155Z [       OK ] BloomFilterTest.ComprehensiveTest (0 ms)
+build & test	Run unit tests	2026-12-01T15:48:56.0672009Z [----------] 1 test from BloomFilterTest (0 ms total)
+build & test	Run unit tests	2026-12-01T15:48:56.0672747Z 
+build & test	Run unit tests	2026-12-01T15:48:56.0673005Z [----------] Global test environment tear-down
+build & test	Run unit tests	2026-12-01T15:48:56.0673756Z [==========] 1 test from 1 test suite ran. (0 ms total)
+build & test	Run unit tests	2026-12-01T15:48:56.0674519Z [  PASSED  ] 1 test.
+build & test	Run unit tests	2026-12-01T15:48:56.0675619Z ^[[0m^[[1;38;5;3;1mwarning: ^[[38;5;3;1m$(buildir) has been deprecated, please use $(builddir)^[[0m
+build & test	Run unit tests	2026-12-01T15:48:56.0676743Z PASS test_utils
+build & test	Run unit tests	2026-12-01T15:48:56.0677734Z ##[endgroup]
+build & test	Run unit tests	2026-12-01T15:48:56.0678698Z ##[group]test_wal
+build & test	Run unit tests	2026-12-01T15:48:57.4432279Z ^[[0m^[[38;5;2;1m[ 19%]:^[[0m ^[[38;5;5;1m<test_wal>^[[0m compiling.release test/test_wal.cpp^[[0m
+build & test	Run unit tests	2026-12-01T15:48:57.4433587Z ^[[0m^[[38;5;2;1m[ 21%]:^[[0m ^[[38;5;5;1m<wal>^[[0m compiling.release src/wal/wal.cpp^[[0m
+build & test	Run unit tests	2026-12-01T15:48:57.4434529Z ^[[0m^[[38;5;2;1m[ 21%]:^[[0m ^[[38;5;5;1m<wal>^[[0m compiling.release src/wal/record.cpp^[[0m
+build & test	Run unit tests	2026-12-01T15:48:57.4436068Z ^[[0m^[[1;38;5;1;1merror: ^[[0msrc/wal/wal.cpp:197:9: error: ‘memcpy’ was not declared in this scope
+build & test	Run unit tests	2026-12-01T15:48:57.4437003Z   197 |         memcpy(&record_size, buf.data(), sizeof(uint16_t));
+build & test	Run unit tests	2026-12-01T15:48:57.4437573Z       |         ^~~~~~
+build & test	Run unit tests	2026-12-01T15:48:57.4438404Z src/wal/wal.cpp:5:1: note: ‘memcpy’ is defined in header ‘<cstring>’; did you forget to ‘#include <cstring>’?
+build & test	Run unit tests	2026-12-01T15:48:57.4438948Z     4 | #include <algorithm>
+build & test	Run unit tests	2026-12-01T15:48:57.4439527Z   +++ |+#include <cstring>
+build & test	Run unit tests	2026-12-01T15:48:57.4439757Z     5 | #include <cstdint>
+build & test	Run unit tests	2026-12-01T15:48:57.4440047Z   ^[[38;5;3m> in ^[[1msrc/wal/wal.cpp^[[0m
+build & test	Run unit tests	2026-12-01T15:48:57.4440607Z ^[[0m^[[1;38;5;3;1mwarning: ^[[38;5;3;1m$(buildir) has been deprecated, please use $(builddir)^[[0m
+build & test	Run unit tests	2026-12-01T15:48:57.4441312Z FAIL test_wal
+build & test	Run unit tests	2026-12-01T15:48:57.4442074Z ##[endgroup]
+build & test	Run unit tests	2026-12-01T15:48:57.4442872Z ##[group]test_lsm
+build & test	Run unit tests	2026-12-01T15:49:01.4980100Z ^[[0m^[[38;5;2;1m[ 18%]:^[[0m ^[[38;5;5;1m<test_lsm>^[[0m compiling.release test/test_lsm.cpp^[[0m
+build & test	Run unit tests	2026-12-01T15:49:01.4993637Z ^[[0m^[[38;5;2;1m[ 20%]:^[[0m ^[[38;5;5;1m<lsm>^[[0m compiling.release src/lsm/engine.cpp^[[0m
+build & test	Run unit tests	2026-12-01T15:49:01.5023462Z ^[[0m^[[38;5;2;1m[ 20%]:^[[0m ^[[38;5;5;1m<lsm>^[[0m compiling.release src/lsm/transation.cpp^[[0m
+build & test	Run unit tests	2026-12-01T15:49:01.5033509Z ^[[0m^[[38;5;2;1m[ 20%]:^[[0m ^[[38;5;5;1m<lsm>^[[0m compiling.release src/lsm/two_merge_iterator.cpp^[[0m
+build & test	Run unit tests	2026-12-01T15:49:01.5063513Z ^[[0m^[[38;5;2;1m[ 20%]:^[[0m ^[[38;5;5;1m<lsm>^[[0m compiling.release src/lsm/level_iterator.cpp^[[0m
+build & test	Run unit tests	2026-12-01T15:49:01.5073614Z ^[[0m^[[38;5;2;1m[ 45%]:^[[0m ^[[38;5;5;1m<wal>^[[0m compiling.release src/wal/wal.cpp^[[0m
+build & test	Run unit tests	2026-12-01T15:49:01.5103800Z ^[[0m^[[1;38;5;1;1merror: ^[[0msrc/wal/wal.cpp:197:9: error: ‘memcpy’ was not declared in this scope
+build & test	Run unit tests	2026-12-01T15:49:01.5123189Z   197 |         memcpy(&record_size, buf.data(), sizeof(uint16_t));
+build & test	Run unit tests	2026-12-01T15:49:01.5153006Z       |         ^~~~~~
+build & test	Run unit tests	2026-12-01T15:49:01.5173759Z src/wal/wal.cpp:5:1: note: ‘memcpy’ is defined in header ‘<cstring>’; did you forget to ‘#include <cstring>’?
+build & test	Run unit tests	2026-12-01T15:49:01.5202970Z     4 | #include <algorithm>
+build & test	Run unit tests	2026-12-01T15:49:01.5235831Z   +++ |+#include <cstring>
+build & test	Run unit tests	2026-12-01T15:49:01.5263028Z     5 | #include <cstdint>
+build & test	Run unit tests	2026-12-01T15:49:01.5263850Z   ^[[38;5;3m> in ^[[1msrc/wal/wal.cpp^[[0m
+build & test	Run unit tests	2026-12-01T15:49:01.5293488Z ^[[0m^[[1;38;5;3;1mwarning: ^[[38;5;3;1m$(buildir) has been deprecated, please use $(builddir)^[[0m
+build & test	Run unit tests	2026-12-01T15:49:01.5294324Z FAIL test_lsm
+build & test	Run unit tests	2026-12-01T15:49:01.5323571Z ##[endgroup]
+build & test	Run unit tests	2026-12-01T15:49:01.5324430Z ##[group]test_compact
+build & test	Run unit tests	2026-12-01T15:49:15.6964015Z ^[[0m^[[38;5;2;1m[ 18%]:^[[0m ^[[38;5;5;1m<test_compact>^[[0m compiling.release test/test_compact.cpp^[[0m
+build & test	Run unit tests	2026-12-01T15:49:15.6993303Z ^[[0m^[[38;5;2;1m[ 20%]:^[[0m ^[[38;5;5;1m<lsm>^[[0m compiling.release src/lsm/engine.cpp^[[0m
+build & test	Run unit tests	2026-12-01T15:49:15.7003471Z ^[[0m^[[38;5;2;1m[ 20%]:^[[0m ^[[38;5;5;1m<lsm>^[[0m compiling.release src/lsm/transation.cpp^[[0m
+build & test	Run unit tests	2026-12-01T15:49:15.7013479Z ^[[0m^[[38;5;2;1m[ 22%]:^[[0m ^[[38;5;5;1m<lsm>^[[0m compiling.release src/lsm/level_iterator.cpp^[[0m
+build & test	Run unit tests	2026-12-01T15:49:15.7063279Z ^[[0m^[[38;5;2;1m[ 47%]:^[[0m ^[[38;5;5;1m<wal>^[[0m compiling.release src/wal/wal.cpp^[[0m
+build & test	Run unit tests	2026-12-01T15:49:15.7093751Z ^[[0m^[[1;38;5;1;1merror: ^[[0msrc/wal/wal.cpp:197:9: error: ‘memcpy’ was not declared in this scope
+build & test	Run unit tests	2026-12-01T15:49:15.7094690Z   197 |         memcpy(&record_size, buf.data(), sizeof(uint16_t));
+build & test	Run unit tests	2026-12-01T15:49:15.7112881Z       |         ^~~~~~
+build & test	Run unit tests	2026-12-01T15:49:15.7123729Z src/wal/wal.cpp:5:1: note: ‘memcpy’ is defined in header ‘<cstring>’; did you forget to ‘#include <cstring>’?
+build & test	Run unit tests	2026-12-01T15:49:15.7153009Z     4 | #include <algorithm>
+build & test	Run unit tests	2026-12-01T15:49:15.7183081Z   +++ |+#include <cstring>
+build & test	Run unit tests	2026-12-01T15:49:15.7202918Z     5 | #include <cstdint>
+build & test	Run unit tests	2026-12-01T15:49:15.7213306Z   ^[[38;5;3m> in ^[[1msrc/wal/wal.cpp^[[0m
+build & test	Run unit tests	2026-12-01T15:49:15.7243518Z ^[[0m^[[1;38;5;3;1mwarning: ^[[38;5;3;1m$(buildir) has been deprecated, please use $(builddir)^[[0m
+build & test	Run unit tests	2026-12-01T15:49:15.7273077Z FAIL test_compact
+build & test	Run unit tests	2026-12-01T15:49:15.7293749Z ##[endgroup]
+build & test	Run unit tests	2026-12-01T15:49:15.7299394Z ##[group]test_redis
+build & test	Run unit tests	2026-12-01T15:49:30.1254713Z ^[[0m^[[38;5;2;1m[ 18%]:^[[0m ^[[38;5;5;1m<test_redis>^[[0m compiling.release test/test_redis.cpp^[[0m
+build & test	Run unit tests	2026-12-01T15:49:30.1274226Z ^[[0m^[[38;5;2;1m[ 20%]:^[[0m ^[[38;5;5;1m<redis>^[[0m compiling.release src/redis_wrapper/redis_wrapper.cpp^[[0m
+build & test	Run unit tests	2026-12-01T15:49:30.1303288Z ^[[0m^[[38;5;2;1m[ 20%]:^[[0m ^[[38;5;5;1m<lsm>^[[0m compiling.release src/lsm/engine.cpp^[[0m
+build & test	Run unit tests	2026-12-01T15:49:30.1304474Z ^[[0m^[[38;5;2;1m[ 20%]:^[[0m ^[[38;5;5;1m<lsm>^[[0m compiling.release src/lsm/transation.cpp^[[0m
+build & test	Run unit tests	2026-12-01T15:49:30.1333589Z ^[[0m^[[38;5;2;1m[ 22%]:^[[0m ^[[38;5;5;1m<lsm>^[[0m compiling.release src/lsm/level_iterator.cpp^[[0m
+build & test	Run unit tests	2026-12-01T15:49:30.1363471Z ^[[0m^[[38;5;2;1m[ 45%]:^[[0m ^[[38;5;5;1m<wal>^[[0m compiling.release src/wal/wal.cpp^[[0m
+build & test	Run unit tests	2026-12-01T15:49:30.1395763Z ^[[0m^[[1;38;5;1;1merror: ^[[0msrc/wal/wal.cpp:197:9: error: ‘memcpy’ was not declared in this scope
+build & test	Run unit tests	2026-12-01T15:49:30.1403129Z   197 |         memcpy(&record_size, buf.data(), sizeof(uint16_t));
+build & test	Run unit tests	2026-12-01T15:49:30.1453011Z       |         ^~~~~~
+build & test	Run unit tests	2026-12-01T15:49:30.1483678Z src/wal/wal.cpp:5:1: note: ‘memcpy’ is defined in header ‘<cstring>’; did you forget to ‘#include <cstring>’?
+build & test	Run unit tests	2026-12-01T15:49:30.1493171Z     4 | #include <algorithm>
+build & test	Run unit tests	2026-12-01T15:49:30.1522973Z   +++ |+#include <cstring>
+build & test	Run unit tests	2026-12-01T15:49:30.1542940Z     5 | #include <cstdint>
+build & test	Run unit tests	2026-12-01T15:49:30.1553367Z   ^[[38;5;3m> in ^[[1msrc/wal/wal.cpp^[[0m
+build & test	Run unit tests	2026-12-01T15:49:30.1583584Z ^[[0m^[[1;38;5;3;1mwarning: ^[[38;5;3;1m$(buildir) has been deprecated, please use $(builddir)^[[0m
+build & test	Run unit tests	2026-12-01T15:49:30.1602882Z FAIL test_redis
+build & test	Run unit tests	2026-12-01T15:49:30.1633383Z ##[endgroup]
+build & test	Run unit tests	2026-12-01T15:49:30.1643289Z failed targets: test_sst test_wal test_lsm test_compact test_redis
+build & test	Run unit tests	2026-12-01T15:49:30.1691043Z ##[error]Process completed with exit code 1.
+build & test	Post Setup xmake	﻿2026-12-01T15:49:30.2075589Z Post job cleanup.
+build & test	Post Run actions/checkout@v4	﻿2026-12-01T15:49:30.5976856Z Post job cleanup.
+build & test	Post Run actions/checkout@v4	2026-12-01T15:49:30.9113214Z [command]/usr/bin/git version
+build & test	Post Run actions/checkout@v4	2026-12-01T15:49:30.9263238Z git version 2.56.1
+build & test	Post Run actions/checkout@v4	2026-12-01T15:49:30.9623530Z Temporarily overriding HOME='/home/runner/work/_temp/9ba719af-8aee-469f-93c0-1e00cee6cf1a' before making global git config changes
+build & test	Post Run actions/checkout@v4	2026-12-01T15:49:30.9653429Z Adding repository directory to the temporary git global config as a safe directory
+build & test	Post Run actions/checkout@v4	2026-12-01T15:49:30.9713378Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/tiny-lsm/tiny-lsm
+build & test	Post Run actions/checkout@v4	2026-12-01T15:49:30.9866112Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+build & test	Post Run actions/checkout@v4	2026-12-01T15:49:31.0017426Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+build & test	Post Run actions/checkout@v4	2026-12-01T15:49:31.1083717Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+build & test	Post Run actions/checkout@v4	2026-12-01T15:49:31.1143047Z http.https://github.com/.extraheader
+build & test	Post Run actions/checkout@v4	2026-12-01T15:49:31.1333486Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+build & test	Post Run actions/checkout@v4	2026-12-01T15:49:31.1534382Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+build & test	Post Run actions/checkout@v4	2026-12-01T15:49:31.2603561Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+build & test	Post Run actions/checkout@v4	2026-12-01T15:49:31.2713596Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+build & test	Complete job	﻿2026-12-01T15:49:31.3992037Z Cleaning up orphan processes
+build & test	Complete job	2026-12-01T15:49:31.5251285Z Terminate orphan process: pid (4465) (cc1plus)
+build & test	Complete job	2026-12-01T15:49:31.5350646Z Terminate orphan process: pid (4467) (cc1plus)
+build & test	Complete job	2026-12-01T15:49:31.5417521Z Terminate orphan process: pid (4469) (cc1plus)
+build & test	Complete job	2026-12-01T15:49:31.5484387Z Terminate orphan process: pid (4471) (cc1plus)
+build & test	Complete job	2026-12-01T15:49:31.5549915Z Terminate orphan process: pid (4473) (cc1plus)
+build & test	Complete job	2026-12-01T15:49:31.5643452Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
