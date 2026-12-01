@@ -33,6 +33,10 @@ public:
 
 private:
   void cleaner();
+  // 清理已经被完全持久化(且不含未完成事务)的旧 WAL 文件
+  void cleanWALFile();
+  // 当前 WAL 文件超过大小上限时, 切换到下一个 seq 的文件
+  void reset_file();
 
 protected:
   std::string active_log_path_;
@@ -44,5 +48,6 @@ protected:
   std::thread cleaner_thread_;
   uint64_t max_finished_tranc_id_;
   uint64_t clean_interval_;
+  std::atomic<bool> stop_cleaner_{false};
 };
 } // namespace tiny_lsm

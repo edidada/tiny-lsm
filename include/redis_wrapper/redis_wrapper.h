@@ -62,6 +62,16 @@ public:
   std::string smembers(std::vector<std::string> &args);
 
 private:
+  // 检查复合类型 key 是否过期, 过期则清理并返回 true
+  bool expire_hash_clean(const std::string &key,
+                         std::shared_lock<std::shared_mutex> &rlock);
+  bool expire_list_clean(const std::string &key,
+                         std::shared_lock<std::shared_mutex> &rlock);
+  bool expire_zset_clean(const std::string &key,
+                         std::shared_lock<std::shared_mutex> &rlock);
+  bool expire_set_clean(const std::string &key,
+                        std::shared_lock<std::shared_mutex> &rlock);
+
   // ************************* Redis Command Handler *************************
   // 基础操作
   std::string redis_incr(const std::string &key);

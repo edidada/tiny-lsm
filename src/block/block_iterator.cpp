@@ -17,8 +17,9 @@ BlockIterator::BlockIterator(std::shared_ptr<Block> b, size_t index,
 BlockIterator::BlockIterator(std::shared_ptr<Block> b, const std::string &key,
                              uint64_t tranc_id)
     : block(b), tranc_id_(tranc_id), cached_value(std::nullopt) {
-  // TODO: Lab3.2 创建迭代器时直接移动到指定的key位置
-  // ? 你需要借助之前实现的 Block 类的成员函数
+  // 借助二分查找把迭代器直接定位到指定 key 的可见版本
+  auto idx = block->get_idx_binary(key, tranc_id);
+  current_index = idx.has_value() ? idx.value() : block->offsets.size();
 }
 
 // BlockIterator::BlockIterator(std::shared_ptr<Block> b, uint64_t tranc_id)
@@ -28,42 +29,78 @@ BlockIterator::BlockIterator(std::shared_ptr<Block> b, const std::string &key,
 // }
 
 BlockIterator::pointer BlockIterator::operator->() const {
-  // TODO: Lab3.2 -> 重载
-  return nullptr;
+  update_current();
+  return cached_value.has_value() ? &cached_value.value() : nullptr;
 }
 
 BlockIterator &BlockIterator::operator++() {
-  // TODO: Lab3.2 ++ 重载
-  // ? 在后续的Lab实现事务后，你可能需要对这个函数进行返修
+  if (block && current_index < block->size()) {
+    auto prev_offset = block->get_offset_at(current_index);
+    std::string prev_key = block->get_key_at(prev_offset);
+
+    ++current_index;
+
+    // 同一个 key 的多个事务版本在 block 中连续存放, 遍历时只保留最新可见的一个
+    while (current_index < block->size()) {
+      auto cur_offset = block->get_offset_at(current_index);
+      if (block->get_key_at(cur_offset) != prev_key) {
+        break;
+      }
+      ++current_index;
+    }
+
+    cached_value = std::nullopt;
+    skip_by_tranc_id();
+  }
   return *this;
 }
 
 bool BlockIterator::operator==(const BlockIterator &other) const {
-  // TODO: Lab3.2 == 重载
-  return true;
+  if (block == nullptr || other.block == nullptr) {
+    return block == other.block;
+  }
+  return block == other.block && current_index == other.current_index;
 }
 
 bool BlockIterator::operator!=(const BlockIterator &other) const {
-  // TODO: Lab3.2 != 重载
-  return true;
+  return !(*this == other);
 }
 
 BlockIterator::value_type BlockIterator::operator*() const {
-  // TODO: Lab3.2 * 重载
-  return {};
+  if (!block || current_index >= block->size()) {
+    throw std::out_of_range("BlockIterator out of range");
+  }
+  if (!cached_value.has_value()) {
+    size_t offset = block->get_offset_at(current_index);
+    cached_value =
+        std::make_pair(block->get_key_at(offset), block->get_value_at(offset));
+  }
+  return *cached_value;
 }
 
 bool BlockIterator::is_end() { return current_index == block->offsets.size(); }
 
 void BlockIterator::update_current() const {
-  // TODO: Lab3.2 更新当前指针
-  // ? 该函数是可选的实现, 你可以采用自己的其他方案实现->, 而不是使用
-  // ? cached_value 来缓存当前指针
+  if (!cached_value.has_value() && block &&
+      current_index < block->size()) {
+    size_t offset = block->get_offset_at(current_index);
+    cached_value =
+        std::make_pair(block->get_key_at(offset), block->get_value_at(offset));
+  }
 }
 
 void BlockIterator::skip_by_tranc_id() {
-  // TODO: Lab3.2 * 跳过事务ID
-  // ? 只是进行标记以供你在后续Lab实现事务功能后修改
-  // ? 现在你不需要考虑这个函数
+  if (tranc_id_ == 0 || !block) {
+    cached_value = std::nullopt;
+    return;
+  }
+  while (current_index < block->offsets.size()) {
+    size_t offset = block->get_offset_at(current_index);
+    if (block->get_tranc_id_at(offset) <= tranc_id_) {
+      break;
+    }
+    ++current_index;
+  }
+  cached_value = std::nullopt;
 }
 } // namespace tiny_lsm

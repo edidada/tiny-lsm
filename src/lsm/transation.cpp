@@ -32,30 +32,173 @@ inline std::string isolation_level_to_string(const IsolationLevel &level) {
 // *********************** TranContext ***********************
 TranContext::TranContext(uint64_t tranc_id, std::shared_ptr<LSMEngine> engine,
                          std::shared_ptr<TranManager> tranManager,
-                         const enum IsolationLevel &isolation_level) {
-  // TODO: Lab 5.2 构造函数初始化
+                         const enum IsolationLevel &isolation_level)
+    : tranc_id_(tranc_id), engine_(std::move(engine)),
+      tranManager_(std::move(tranManager)), isolation_level_(isolation_level) {
+  // 事务创建时即写入一条 CREATE 记录
+  operations.emplace_back(Record::createRecord(tranc_id_));
 }
 
 void TranContext::put(const std::string &key, const std::string &value) {
-  // TODO: Lab 5.2 put 实现
+  auto isolation_level = get_isolation_level();
+  operations.emplace_back(Record::putRecord(tranc_id_, key, value));
+
+  if (isolation_level == IsolationLevel::READ_UNCOMMITTED) {
+    // 读未提交: 直接写入 memtable, 同时记录旧值以便回滚
+    rollback_map_[key] = engine_->get(key, 0);
+    engine_->put(key, value, tranc_id_);
+    return;
+  }
+
+  // 其他隔离级别先暂存, 提交时统一应用
+  temp_map_[key] = value;
 }
 
 void TranContext::remove(const std::string &key) {
-  // TODO: Lab 5.2 remove 实现
+  auto isolation_level = get_isolation_level();
+  operations.emplace_back(Record::deleteRecord(tranc_id_, key));
+
+  if (isolation_level == IsolationLevel::READ_UNCOMMITTED) {
+    rollback_map_[key] = engine_->get(key, 0);
+    engine_->remove(key, tranc_id_);
+    return;
+  }
+
+  // 空 value 作为墓碑标记
+  temp_map_[key] = "";
 }
 
 std::optional<std::string> TranContext::get(const std::string &key) {
-  // TODO: Lab 5.2 get 实现
-  return {};
+  auto isolation_level = get_isolation_level();
+
+  // 1. 先读本事务的暂存修改
+  auto it = temp_map_.find(key);
+  if (it != temp_map_.end()) {
+    return it->second;
+  }
+
+  std::optional<std::pair<std::string, uint64_t>> query;
+  if (isolation_level == IsolationLevel::READ_UNCOMMITTED) {
+    // 读未提交: 直接拿最新值
+    query = engine_->get(key, 0);
+  } else if (isolation_level == IsolationLevel::READ_COMMITTED) {
+    // 读已提交: 每次按当前事务 id 判定可见性
+    query = engine_->get(key, tranc_id_);
+  } else {
+    // 可重复读 / 串行化: 首次读取后缓存, 保证事务内看到同一份快照
+    auto cached = read_map_.find(key);
+    if (cached != read_map_.end()) {
+      query = cached->second;
+    } else {
+      query = engine_->get(key, tranc_id_);
+      read_map_[key] = query;
+    }
+  }
+
+  if (!query.has_value()) {
+    return std::nullopt;
+  }
+  return query->first;
 }
 
 bool TranContext::commit(bool test_fail) {
-  // TODO: Lab 5.2 commit 实现
+  spdlog::info("TranContext--commit(): Starting commit for transaction ID={}",
+               tranc_id_);
+
+  auto isolation_level = get_isolation_level();
+
+  if (isolation_level == IsolationLevel::READ_UNCOMMITTED) {
+    // 改动已实时生效, 只需补一条提交记录并落 WAL
+    operations.emplace_back(Record::commitRecord(tranc_id_));
+
+    if (!tranManager_->write_to_wal(operations)) {
+      spdlog::error(
+          "TranContext--commit(): Failed to write WAL for transaction ID={}",
+          tranc_id_);
+      throw std::runtime_error("write to wal failed");
+    }
+    isCommited = true;
+    tranManager_->update_max_finished_tranc_id(tranc_id_);
+    return true;
+  }
+
+  // 校验冲突与写库必须原子, 因此同时持有 frozen/active 两个写锁
+  MemTable &memtable = engine_->memtable;
+  std::unique_lock<std::shared_mutex> wlock1(memtable.frozen_mtx);
+  std::unique_lock<std::shared_mutex> wlock2(memtable.cur_mtx);
+
+  if (isolation_level == IsolationLevel::REPEATABLE_READ ||
+      isolation_level == IsolationLevel::SERIALIZABLE) {
+    std::shared_lock<std::shared_mutex> rlock3(engine_->ssts_mtx);
+
+    for (auto &[k, v] : temp_map_) {
+      // 1. 内存表中是否已有更晚事务写入的同名 key
+      auto mem_res = memtable.get_(k, 0);
+      if (mem_res.is_valid() && mem_res.get_tranc_id() > tranc_id_) {
+        isAborted = true;
+        spdlog::warn("TranContext--commit(): Conflict on key={}, aborting "
+                     "transaction ID={}",
+                     k, tranc_id_);
+        return false;
+      }
+
+      // 2. 若已刷盘的 sst 中存在更新的版本, 同样视为冲突
+      if (tranManager_->get_max_flushed_tranc_id() <= tranc_id_) {
+        continue;
+      }
+      auto sst_res = engine_->sst_get_(k, 0);
+      if (sst_res.has_value() && sst_res.value().second > tranc_id_) {
+        isAborted = true;
+        spdlog::warn("TranContext--commit(): SST conflict on key={}, aborting "
+                     "transaction ID={}",
+                     k, tranc_id_);
+        return false;
+      }
+    }
+  }
+
+  operations.emplace_back(Record::commitRecord(tranc_id_));
+
+  // 先落 WAL, 再改内存表, 保证崩溃后可重放
+  if (!tranManager_->write_to_wal(operations)) {
+    spdlog::error(
+        "TranContext--commit(): Failed to write WAL for transaction ID={}",
+        tranc_id_);
+    throw std::runtime_error("write to wal failed");
+  }
+
+  if (!test_fail) {
+    // 已持有写锁, 使用无锁版本的 put_
+    for (auto &[k, v] : temp_map_) {
+      memtable.put_(k, v, tranc_id_);
+    }
+  }
+
+  isCommited = true;
+  tranManager_->update_max_finished_tranc_id(tranc_id_);
+
+  spdlog::info("TranContext--commit(): Transaction ID={} committed",
+               tranc_id_);
   return true;
 }
 
 bool TranContext::abort() {
-  // TODO: Lab 5.2 abort 实现
+  auto isolation_level = get_isolation_level();
+  spdlog::info("TranContext--abort(): Aborting transaction ID={}", tranc_id_);
+
+  if (isolation_level == IsolationLevel::READ_UNCOMMITTED) {
+    // 已经实时写入, 需要按旧值回滚
+    for (auto &[k, res] : rollback_map_) {
+      if (res.has_value()) {
+        engine_->put(k, res.value().first, res.value().second);
+      } else {
+        engine_->remove(k, tranc_id_);
+      }
+    }
+  }
+  // 其他隔离级别的改动都还在 temp_map_, 直接丢弃即可
+
+  isAborted = true;
   return true;
 }
 
@@ -67,11 +210,25 @@ enum IsolationLevel TranContext::get_isolation_level() {
 TranManager::TranManager(std::string data_dir) : data_dir_(data_dir) {
   auto file_path = get_tranc_id_file_path();
 
-  // TODO: Lab 5.2 初始化时读取持久化的事务状态信息
+  if (!std::filesystem::exists(file_path)) {
+    tranc_id_file_ = FileObj::open(file_path, true);
+  } else {
+    tranc_id_file_ = FileObj::open(file_path, false);
+    read_tranc_id_file();
+  }
 }
 
 void TranManager::init_new_wal() {
-  // TODO: Lab 5.x 初始化 wal
+  // 启动时旧的 WAL 已经被重放一遍, 清理后重新开始
+  for (const auto &entry : std::filesystem::directory_iterator(data_dir_)) {
+    if (!entry.is_regular_file()) {
+      continue;
+    }
+    if (entry.path().filename().string().find("wal.") == 0) {
+      std::filesystem::remove(entry.path());
+    }
+  }
+  wal = std::make_shared<WAL>(data_dir_, 128, max_finished_tranc_id_, 1, 4096);
 }
 
 void TranManager::set_engine(std::shared_ptr<LSMEngine> engine) {
@@ -81,19 +238,48 @@ void TranManager::set_engine(std::shared_ptr<LSMEngine> engine) {
 TranManager::~TranManager() { write_tranc_id_file(); }
 
 void TranManager::write_tranc_id_file() {
-  // TODO: Lab 5.2 持久化事务状态信息
+  std::vector<uint8_t> buf(3 * sizeof(uint64_t), 0);
+  uint64_t next_id = nextTransactionId_.load();
+  uint64_t max_flushed = max_flushed_tranc_id_.load();
+  uint64_t max_finished = max_finished_tranc_id_.load();
+
+  memcpy(buf.data(), &next_id, sizeof(uint64_t));
+  memcpy(buf.data() + sizeof(uint64_t), &max_flushed, sizeof(uint64_t));
+  memcpy(buf.data() + 2 * sizeof(uint64_t), &max_finished, sizeof(uint64_t));
+
+  tranc_id_file_.write(0, buf);
+  tranc_id_file_.sync();
 }
 
 void TranManager::read_tranc_id_file() {
-  // TODO: Lab 5.2 读取持久化的事务状态信息
+  nextTransactionId_ = tranc_id_file_.read_uint64(0);
+  max_flushed_tranc_id_ = tranc_id_file_.read_uint64(sizeof(uint64_t));
+  max_finished_tranc_id_ = tranc_id_file_.read_uint64(sizeof(uint64_t) * 2);
 }
 
 void TranManager::update_max_finished_tranc_id(uint64_t tranc_id) {
-  // TODO: Lab 5.2 更新持久化的事务状态信息
+  // 已完成事务 id 只用于内存判断, 无需刷盘
+  uint64_t expected = max_finished_tranc_id_.load(std::memory_order_relaxed);
+  while (tranc_id > expected) {
+    if (max_finished_tranc_id_.compare_exchange_weak(
+            expected, tranc_id, std::memory_order_acq_rel,
+            std::memory_order_relaxed)) {
+      break;
+    }
+  }
 }
 
 void TranManager::update_max_flushed_tranc_id(uint64_t tranc_id) {
-  // TODO: Lab 5.2 更新持久化的事务状态信息
+  // 已刷盘的事务 id 决定崩溃恢复范围, 必须立即持久化
+  uint64_t expected = max_flushed_tranc_id_.load(std::memory_order_relaxed);
+  while (tranc_id > expected) {
+    if (max_flushed_tranc_id_.compare_exchange_weak(
+            expected, tranc_id, std::memory_order_acq_rel,
+            std::memory_order_relaxed)) {
+      break;
+    }
+  }
+  write_tranc_id_file();
 }
 
 uint64_t TranManager::getNextTransactionId() {
@@ -110,9 +296,14 @@ uint64_t TranManager::get_max_finished_tranc_id_() {
 
 std::shared_ptr<TranContext>
 TranManager::new_tranc(const IsolationLevel &isolation_level) {
-  // TODO: Lab 5.2 事务上下文分配
-  return nullptr;
+  std::unique_lock<std::mutex> lock(mutex_);
+
+  auto tranc_id = getNextTransactionId();
+  activeTrans_[tranc_id] = std::make_shared<TranContext>(
+      tranc_id, engine_, shared_from_this(), isolation_level);
+  return activeTrans_[tranc_id];
 }
+
 std::string TranManager::get_tranc_id_file_path() {
   if (data_dir_.empty()) {
     data_dir_ = "./";
@@ -121,20 +312,24 @@ std::string TranManager::get_tranc_id_file_path() {
 }
 
 std::map<uint64_t, std::vector<Record>> TranManager::check_recover() {
-  // TODO: Lab 5.5
-  return {};
+  spdlog::info("TranManager--check_recover(): Starting recovery from WAL");
+
+  auto wal_records = WAL::recover(data_dir_, max_flushed_tranc_id_);
+
+  spdlog::info("TranManager--check_recover(): Recovered {} transactions",
+               wal_records.size());
+  return wal_records;
 }
 
 bool TranManager::write_to_wal(const std::vector<Record> &records) {
-  // TODO: Lab 5.4
-
+  try {
+    wal->log(records, true);
+  } catch (const std::exception &e) {
+    spdlog::error("TranManager--write_to_wal(): Exception occurred: {}",
+                  e.what());
+    return false;
+  }
   return true;
 }
 
-// void TranManager::flusher() {
-//   while (flush_thread_running_.load()) {
-//     std::this_thread::sleep_for(std::chrono::seconds(1));
-//     write_tranc_id_file();
-//   }
-// }
 } // namespace tiny_lsm

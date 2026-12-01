@@ -13,12 +13,46 @@ BlockCache::BlockCache(size_t capacity, size_t k)
 BlockCache::~BlockCache() = default;
 
 std::shared_ptr<Block> BlockCache::get(int sst_id, int block_id) {
-  // TODO: Lab 4.8 查询一个 Block
-  return nullptr;
+  std::lock_guard<std::mutex> lock(mutex_);
+  ++total_requests_;
+
+  auto key = std::make_pair(sst_id, block_id);
+  auto it = cache_map_.find(key);
+  if (it == cache_map_.end()) {
+    return nullptr; // 未命中
+  }
+
+  ++hit_requests_;
+  update_access_count(it->second);
+  return it->second->cache_block;
 }
 
 void BlockCache::put(int sst_id, int block_id, std::shared_ptr<Block> block) {
-  // TODO: Lab 4.8 插入一个 Block
+  std::lock_guard<std::mutex> lock(mutex_);
+  auto key = std::make_pair(sst_id, block_id);
+  auto it = cache_map_.find(key);
+
+  if (it != cache_map_.end()) {
+    // block 本身不可变, 这里只是防御性更新
+    it->second->cache_block = block;
+    update_access_count(it->second);
+    return;
+  }
+
+  while (cache_map_.size() >= capacity_ && !cache_list_less_k.empty()) {
+    // LRU-K: 优先淘汰访问次数不足 k 次的项中最近最久未使用的（链表尾部）
+    auto victim = cache_list_less_k.back();
+    cache_map_.erase(std::make_pair(victim.sst_id, victim.block_id));
+    cache_list_less_k.pop_back();
+  }
+  while (cache_map_.size() >= capacity_ && !cache_list_greater_k.empty()) {
+    auto victim = cache_list_greater_k.back();
+    cache_map_.erase(std::make_pair(victim.sst_id, victim.block_id));
+    cache_list_greater_k.pop_back();
+  }
+
+  cache_list_less_k.push_front(CacheItem{sst_id, block_id, block, 1});
+  cache_map_[key] = cache_list_less_k.begin();
 }
 
 double BlockCache::hit_rate() const {
@@ -29,6 +63,22 @@ double BlockCache::hit_rate() const {
 }
 
 void BlockCache::update_access_count(std::list<CacheItem>::iterator it) {
-  // TODO: Lab 4.8 更新统计信息
+  ++it->access_count;
+
+  if (it->access_count < k_) {
+    // 依然属于低频链表, 移到头部
+    cache_list_less_k.splice(cache_list_less_k.begin(), cache_list_less_k, it);
+  } else if (it->access_count == k_) {
+    // 达到 k 次访问, 升级到高频链表
+    CacheItem item = *it;
+    cache_list_less_k.erase(it);
+    cache_list_greater_k.push_front(item);
+    cache_map_[std::make_pair(item.sst_id, item.block_id)] =
+        cache_list_greater_k.begin();
+  } else {
+    // 已在高频链表, 移到头部
+    cache_list_greater_k.splice(cache_list_greater_k.begin(),
+                                cache_list_greater_k, it);
+  }
 }
 } // namespace tiny_lsm
