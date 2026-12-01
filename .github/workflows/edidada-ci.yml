@@ -1,0 +1,58 @@
+name: edidada CI (tiny-lsm)
+
+on:
+  push:
+    branches:
+      - "edidada/lab"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: build & test
+    runs-on: ubuntu-22.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake ninja-build curl git unzip p7zip-full \
+            python3-dev python3-pip python3-venv libssl-dev
+          curl -fsSL https://xmake.io/install.sh | bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Show tool versions
+        run: |
+          xmake --version
+          g++ --version | head -n 1
+          cmake --version | head -n 1
+
+      - name: Configure
+        run: xmake f -y -m release
+
+      - name: Build
+        run: xmake build -y -a
+
+      - name: Run unit tests
+        run: |
+          failed=""
+          for t in test_block test_blockmeta test_block_cache test_config \
+                   test_skiplist test_memtable test_sst test_utils test_wal \
+                   test_lsm test_compact test_redis; do
+            echo "::group::$t"
+            if xmake run "$t" 2>&1 | tail -n 60; then
+              echo "PASS $t"
+            else
+              echo "FAIL $t"
+              failed="$failed $t"
+            fi
+            echo "::endgroup::"
+          done
+          echo "failed classes:$failed"
+          if [ -n "$failed" ]; then
+            exit 1
+          fi
