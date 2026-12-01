@@ -38,9 +38,6 @@ jobs:
       - name: Configure
         run: xmake f -y -m release
 
-      - name: Build
-        run: xmake build -y -a
-
       - name: Run unit tests
         shell: bash
         run: |

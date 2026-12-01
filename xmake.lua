@@ -5,7 +5,10 @@ set_languages("c++20")
 
 add_rules("mode.debug", "mode.release")
 
-add_repositories("local-repo build")
+-- 私有包仓库目录是可选的本地产物, 不存在时使用官方 xmake-repo
+if os.isdir("build") and os.isfile("build/xmake.lua") then
+    add_repositories("local-repo build")
+end
 
 add_requires("gtest")
 add_requires("muduo")
